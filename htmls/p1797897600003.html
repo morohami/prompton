@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>明治の官設鉄道と九分利付外国公債のファイナンス</title>
+<meta name="description" content="新橋〜横浜間の官設鉄道をなぜ国営で作ったか、兵部省用地と高輪築堤、モレルの貢献、九分利付外国公債（1870年）の条件とレイ解約金7万ポンド、私設鉄道条例までを整理。">
+<style>
+:root{
+  --bg:#f7f4ee;
+  --surface:#ffffff;
+  --surface-alt:#f1ece2;
+  --ink:#1e1a18;
+  --ink-soft:#5e5650;
+  --line:#e3dacb;
+  --brand:#5b2323;
+  --brand-dark:#3a1515;
+  --accent:#a67c32;
+  --accent-soft:#faf4e6;
+  --navy:#224766;
+  --navy-soft:#edf3f8;
+  --teal:#26604d;
+  --teal-soft:#eaf4f0;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",Georgia,serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",-apple-system,BlinkMacSystemFont,sans-serif;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.8;overflow-x:hidden}
+a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--brand)}
+img,svg{max-width:100%;height:auto}
+
+.topbar{background:var(--brand-dark);color:#f2eae4;border-bottom:1px solid rgba(255,255,255,.12);font-size:12.5px}
+.topbar-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.series-badge{letter-spacing:.12em;font-weight:600;color:#e4c481;white-space:nowrap}
+.series-menu{position:relative}
+.series-menu summary{list-style:none;cursor:pointer;padding:4px 10px;border:1px solid rgba(255,255,255,.26);border-radius:999px;font-size:12px;color:#faf5ef;user-select:none;white-space:nowrap}
+.series-menu summary::-webkit-details-marker{display:none}
+.series-menu[open] summary{background:rgba(255,255,255,.14)}
+.series-drop{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 32px));background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;z-index:50}
+.series-drop a{display:flex;gap:8px;align-items:baseline;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.45}
+.series-drop a:hover{background:var(--surface-alt)}
+.series-drop a.cur{background:var(--brand);color:#fff;font-weight:600}
+.series-drop .num{font-variant-numeric:tabular-nums;font-weight:700;opacity:.75;flex:0 0 auto}
+
+.hero{background:linear-gradient(150deg,var(--brand-dark) 0%,var(--brand) 62%,#75322e 100%);color:#faf5ee;padding:34px 16px 32px;border-bottom:3px solid #d9b46c}
+.hero-in{max-width:1100px;margin:0 auto}
+.hero-kicker{font-size:12px;letter-spacing:.14em;color:#e6c47f;margin-bottom:8px;font-weight:600}
+.hero h1{font-family:var(--serif);font-size:clamp(24px,4.5vw,38px);line-height:1.32;font-weight:600;margin:0 0 12px}
+.hero-lead{margin:0 0 22px;max-width:780px;font-size:14.5px;line-height:1.75;color:#eaded6}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:860px}
+.kpi-box{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:10px;padding:11px 13px}
+.kpi-box .k-label{font-size:11.5px;color:#e6d5cb;line-height:1.35}
+.kpi-box .k-val{font-family:var(--serif);font-size:clamp(18px,3vw,23px);font-weight:700;color:#fff;line-height:1.25;margin-top:3px}
+.kpi-box .k-note{font-size:11.5px;color:#e6c47f;margin-top:2px;line-height:1.35}
+
+.shell{max-width:1100px;margin:0 auto;padding:20px 16px 56px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.toc-aside{position:sticky;top:16px}
+.toc-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.toc-title{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--brand);margin:0 0 8px}
+.toc-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px;line-height:1.45}
+.toc-list a{display:flex;gap:8px;padding:4px 6px;border-radius:6px;text-decoration:none;color:var(--ink-soft)}
+.toc-list a:hover{background:var(--surface-alt);color:var(--brand);font-weight:600}
+.toc-list .tn{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700;flex:0 0 auto}
+
+.toc-mobile{display:none;margin-bottom:16px}
+.toc-mobile details{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.toc-mobile summary{padding:11px 14px;font-size:13.5px;font-weight:700;color:var(--brand);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile summary::after{content:"＋";font-size:15px;color:var(--accent)}
+.toc-mobile details[open] summary::after{content:"－"}
+.toc-mobile .toc-list{padding:0 10px 12px}
+
+.main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.sec{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 24px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 16px}
+.sec-num{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.sec-head h2{font-family:var(--serif);font-size:clamp(19px,2.8vw,24px);font-weight:600;margin:0;line-height:1.35}
+.sec h3{font-family:var(--serif);font-size:17.5px;font-weight:600;margin:22px 0 8px;color:var(--brand)}
+.sec p{margin:0 0 12px}
+.sec p:last-child{margin-bottom:0}
+.caption{font-size:12.5px;color:var(--ink-soft);margin:0 0 12px;line-height:1.6}
+
+.callout{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:15px 17px;margin:0 0 14px}
+.callout.navy{background:var(--navy-soft);border-left-color:var(--navy)}
+.callout-lead{font-family:var(--serif);font-weight:700;font-size:16.5px;color:var(--brand);margin:0 0 6px}
+.callout.navy .callout-lead{color:var(--navy)}
+.callout p{margin:0;font-size:14.5px}
+
+/* Timeline */
+.timeline{list-style:none;margin:8px 0 4px;padding:0 0 0 20px;border-left:2px solid #d9ccb6}
+.timeline li{position:relative;padding:0 0 14px 14px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
+.tl-year{font-size:12.5px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.tl-title{font-weight:700;font-size:14.5px;margin:1px 0 2px}
+.tl-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+
+/* Mechanism / step cards */
+.mech-grid{display:grid;gap:10px;margin:10px 0 14px}
+.mech-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#faf8f4}
+.mech-n{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.mech-title{font-weight:700;font-size:14.5px;margin-bottom:3px}
+.mech-body{font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+
+/* Bond under-par visual (responsive HTML flow, crystal clear at 390px) */
+.bond-flow{background:var(--surface-alt);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0 16px}
+.bond-flow-title{font-size:13px;font-weight:700;color:var(--brand);margin:0 0 12px}
+.bond-cards{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}
+.bond-step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 12px;text-align:center}
+.bond-step.s1{border-top:4px solid var(--navy)}
+.bond-step.s2{border-top:4px solid var(--accent)}
+.bond-step.s3{border-top:4px solid var(--brand)}
+.bond-k{font-size:11.5px;color:var(--ink-soft);font-weight:600}
+.bond-v{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink);margin:3px 0 2px}
+.bond-s{font-size:12px;color:var(--ink-soft);line-height:1.45}
+.bond-arrow{font-size:18px;font-weight:700;color:var(--accent);text-align:center}
+.bond-foot{margin:12px 0 0;padding:10px 12px;background:#fff;border-radius:8px;font-size:13px;line-height:1.6;color:var(--ink);border:1px dashed #d3c5ad}
+
+/* Tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin:10px 0 14px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.tbl th{background:var(--surface-alt);text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid #d7ccb8;white-space:nowrap;color:var(--brand-dark)}
+table.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+table.tbl tbody tr:last-child td{border-bottom:none}
+table.tbl tbody tr:nth-child(even){background:#fbf9f5}
+
+/* Bars */
+.bars{display:grid;gap:10px;margin:14px 0 14px;padding:14px 16px;background:var(--surface-alt);border-radius:12px}
+.bar-row{display:grid;grid-template-columns:minmax(140px,210px) 1fr auto;gap:10px;align-items:center;font-size:13.5px}
+.bar-label{font-weight:600}
+.bar-track{height:16px;background:#e4dccd;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#3a698f,var(--navy))}
+.bar-row.em .bar-label{color:var(--brand);font-weight:700}
+.bar-row.em .bar-fill{background:linear-gradient(90deg,#8c3a3a,var(--brand))}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+
+/* Fact grid & bullets */
+.fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.fact-box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#faf8f4}
+.fact-k{font-size:11.5px;font-weight:700;color:var(--brand);margin-bottom:4px}
+.fact-v{font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+
+.c-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f3ead6;color:#7d5a16;margin-left:6px;vertical-align:1px}
+.bullet-list{margin:8px 0 12px;padding-left:20px;font-size:14px;display:grid;gap:6px}
+
+.mi{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:#fae9e7;color:#9b2c22;margin-right:4px;vertical-align:1px}
+.unknown-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.unknown-list li{padding:10px 13px;background:#faf8f4;border:1px solid var(--line);border-radius:9px;font-size:13.5px;line-height:1.6}
+
+.source-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin:10px 0 4px}
+.src-card{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.45}
+.src-card:hover{border-color:var(--brand);background:#faf8f4}
+.src-idx{width:22px;height:22px;border-radius:50%;background:var(--surface-alt);color:var(--ink-soft);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+.src-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.src-host{font-size:11.5px;color:var(--ink-soft)}
+.mark{display:inline-block;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:4px;margin-left:5px;vertical-align:1px}
+.markA{background:var(--teal-soft);color:var(--teal)}
+.markB{background:var(--accent-soft);color:var(--accent)}
+
+.pager{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.pager-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:12px}
+.pager-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ink-soft)}
+.pager-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pager-links a{display:block;padding:9px 10px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);font-size:12px;line-height:1.45;background:#faf8f4}
+.pager-links a:hover{border-color:var(--brand)}
+.pager-links a.cur{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.pager-links .pn{display:block;font-size:11px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.pager-links a.cur .pn{color:#e6c47f}
+.foot-note{font-size:12px;color:var(--ink-soft);margin-top:12px;line-height:1.6}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-top:16px}
+  .toc-aside{display:none}
+  .toc-mobile{display:block}
+  .pager-links{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  body{font-size:15px}
+  .hero{padding:24px 16px}
+  .kpi-strip{grid-template-columns:1fr}
+  .sec{padding:20px 15px}
+  .bond-cards{grid-template-columns:1fr;gap:6px}
+  .bond-arrow{transform:rotate(90deg);line-height:1}
+  .bar-row{grid-template-columns:1fr;gap:4px}
+  .bar-val{text-align:left;font-size:13px}
+  .pager-links{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <span class="series-badge">SERIES 03 / 05 ・ 都市と交通</span>
+    <details class="series-menu">
+      <summary>全5テーマを切替</summary>
+      <div class="series-drop">
+        <a href="p1797897600001.html"><span class="num">01</span><span>日本の都市構造と駅前・繁華街の成り立ち</span></a>
+        <a href="p1797897600002.html"><span class="num">02</span><span>街道・川・鉄道網でみる東京と日本の交通インフラ</span></a>
+        <a class="cur" href="p1797897600003.html"><span class="num">03</span><span>明治の官設鉄道と九分利付外国公債のファイナンス</span></a>
+        <a href="p1797897600004.html"><span class="num">04</span><span>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</span></a>
+        <a href="p1797897600005.html"><span class="num">05</span><span>ロンドン地下鉄の黎明期と起業家列伝</span></a>
+      </div>
+    </details>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-kicker">MEIJI RAILWAY &amp; SOVEREIGN FINANCE ・ 2026-12-21 確認</div>
+    <h1>明治の官設鉄道と九分利付外国公債のファイナンス</h1>
+    <p class="hero-lead">日本初の鉄道（新橋〜横浜）をなぜ国営で作ったのか。兵部省用地と高輪築堤、技師エドモンド・モレルの貢献、日本初の外債「九分利付外国公債」100万ポンドの条件とレイ解任劇、そして私設鉄道条例までを辿ります。</p>
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="k-label">日本初の外国公債（1870年）</div>
+        <div class="k-val">100万ポンド</div>
+        <div class="k-note">488万円（1ポンド＝4.88円）・1882年完済</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">表面利率 ／ 応募者利回り</div>
+        <div class="k-val">9% ／ 9.279%</div>
+        <div class="k-note">発行価格98%（アンダーパー発行）</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">新橋〜横浜 本開業</div>
+        <div class="k-val">1872年10月14日</div>
+        <div class="k-note">約29km・所要53分・高輪築堤 約2.7km</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc-aside" aria-label="目次">
+    <nav class="toc-box">
+      <div class="toc-title">CONTENTS</div>
+      <ol class="toc-list">
+        <li><a href="#conclusion"><span class="tn">01</span><span>結論と全体タイムライン</span></a></li>
+        <li><a href="#why"><span class="tn">02</span><span>なぜ国営で作ったか・開業データ</span></a></li>
+        <li><a href="#takanawa"><span class="tn">03</span><span>兵部省用地・高輪築堤とモレル</span></a></li>
+        <li><a href="#bond"><span class="tn">04</span><span>九分利付外国公債の条件と98%発行</span></a></li>
+        <li><a href="#lay"><span class="tn">05</span><span>レイの無断公募と解約金7万ポンド</span></a></li>
+        <li><a href="#ordinance"><span class="tn">06</span><span>私設鉄道条例と「官と民の振り子」</span></a></li>
+        <li><a href="#unknown"><span class="tn">07</span><span>確かめられなかった点</span></a></li>
+        <li><a href="#sources"><span class="tn">08</span><span>出典一覧</span></a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="toc-mobile">
+      <details>
+        <summary>目次を開く（全8セクション）</summary>
+        <ol class="toc-list">
+          <li><a href="#conclusion"><span class="tn">01</span><span>結論と全体タイムライン</span></a></li>
+          <li><a href="#why"><span class="tn">02</span><span>なぜ国営で作ったか・開業データ</span></a></li>
+          <li><a href="#takanawa"><span class="tn">03</span><span>兵部省用地・高輪築堤とモレル</span></a></li>
+          <li><a href="#bond"><span class="tn">04</span><span>九分利付外国公債の条件と98%発行</span></a></li>
+          <li><a href="#lay"><span class="tn">05</span><span>レイの無断公募と解約金7万ポンド</span></a></li>
+          <li><a href="#ordinance"><span class="tn">06</span><span>私設鉄道条例と「官と民の振り子」</span></a></li>
+          <li><a href="#unknown"><span class="tn">07</span><span>確かめられなかった点</span></a></li>
+          <li><a href="#sources"><span class="tn">08</span><span>出典一覧</span></a></li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- 01 Conclusion & Timeline -->
+    <section class="sec" id="conclusion">
+      <div class="sec-head"><span class="sec-num">01</span><h2>結論：経営は自国で、技術は外国から、資金はロンドン外債で</h2></div>
+      <div class="callout">
+        <div class="callout-lead">外国への経営権譲渡を拒絶し、自前の官設鉄道をロンドン起債で貫徹</div>
+        <p>日本初の鉄道（新橋〜横浜間、1872年10月14日本開業）は、旧幕府が米国側に経営権まで委ねる約束をしていたのを大隈重信らが破棄し、国営で建設しました。資金は日本初の外国公債「九分利付外国公債」100万ポンドをロンドンで募集して調達し、仲介者レイの無断公募トラブルを経て、実務はオリエンタルバンクへ切り替えられました。</p>
+      </div>
+
+      <h3>全体タイムライン（1869年〜1887年）</h3>
+      <ol class="timeline">
+        <li><div class="tl-year">1869年11月・12月14日</div><div class="tl-title">英国からの借入全権委任 → レイと金利12%の私募契約</div><div class="tl-desc">大隈重信・伊藤博文らが交渉全権を受け、ホレーショ・ネルソン・レイと100万ポンドの私的借款契約を締結。</div></li>
+        <li><div class="tl-year">1870年4月23日（旧暦3月23日）</div><div class="tl-title">レイがロンドンで年9%公募債（九分利付外国公債）を無断発行</div><div class="tl-desc">日本政府の想定に反してロンドン証券取引所で公募。日本に届いたのは約2か月後の6月18日ごろ。</div></li>
+        <li><div class="tl-year">1870年6月〜7月</div><div class="tl-title">オリエンタルバンクへ全権切替 ／ 高輪の兵部省用地問題</div><div class="tl-desc">6月22日にレイからオリエンタルバンクへ全権を切替え。同時期、高輪の兵部省用地引き渡しを巡る対立から海上築堤（高輪築堤）へ。</div></li>
+        <li><div class="tl-year">1870年12月6日</div><div class="tl-title">レイ解任の示談（解約金・募集費 合計7万ポンド）</div><div class="tl-desc">オリエンタルバンク経由で決着。同年、モレルの提言で工部省も設立。</div></li>
+        <li><div class="tl-year">1872年10月14日（旧暦・明治5年9月12日）</div><div class="tl-title">新橋〜横浜間 本開業</div><div class="tl-desc">旧暦同年5月7日の品川〜横浜間仮開業を経て全通。開業式には明治天皇が臨席。</div></li>
+        <li><div class="tl-year">1882年</div><div class="tl-title">九分利付外国公債を完済</div><div class="tl-desc">3年据え置きののち1873年8月から10年間の毎年抽選均等償還を完了。</div></li>
+        <li><div class="tl-year">1887年5月18日</div><div class="tl-title">私設鉄道条例（勅令第12号）公布</div><div class="tl-desc">民営鉄道の免許手続きを初めて明文化し、明治の私鉄ブームを加速。</div></li>
+      </ol>
+    </section>
+
+    <!-- 02 Why State-run & Opening specs -->
+    <section class="sec" id="why">
+      <div class="sec-head"><span class="sec-num">02</span><h2>なぜ国営で作ったか（大隈重信の判断）と開業データ</h2></div>
+      <div class="mech-grid">
+        <div class="mech-item"><div class="mech-n">1</div><div><div class="mech-title">旧幕府の約束（ポートマン契約）</div><div class="mech-body">幕末（元データでは慶応3年・1868年と記載）、老中・小笠原長行が米国公使館書記官ポートマンに江戸〜横浜間の鉄道敷設免許を約束。建設だけでなく経営権まで米国側へ委ねる内容でした。</div></div></div>
+        <div class="mech-item"><div class="mech-n">2</div><div><div class="mech-title">半植民地化への危機感と大隈重信の主張</div><div class="mech-body">鉄道という国の動脈を外国に握られれば半植民地化されかねないとして、大隈重信が「自力による鉄道経営を選ぶべきだ」と強く主張しました。</div></div></div>
+        <div class="mech-item"><div class="mech-n">3</div><div><div class="mech-title">明治政府の公式拒絶・破棄</div><div class="mech-body">米国公使側から旧幕府の約束を認めるよう申し入れがありましたが、明治政府は「我が政府で決めた上は、いずれにしても国力をもって設ける」として拒絶しました（太政類典・明治3年6月）。</div></div></div>
+        <div class="mech-item"><div class="mech-n">4</div><div><div class="mech-title">英国からの借款で官設鉄道を推進</div><div class="mech-body">外国資本に経営を任せず、政府自身が英国から資金を借りて国営建設へ。1869年から大隈重信（大蔵大輔）と伊藤博文（大蔵大丞）が推進しました。</div></div></div>
+      </div>
+
+      <h3>新橋〜横浜間：日本初の鉄道の基本データ</h3>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>項目</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><strong>本開業</strong></td><td>1872年10月14日（旧暦・明治5年9月12日）。開業式に明治天皇が臨席</td></tr>
+            <tr><td><strong>仮開業</strong></td><td>工事が先行した品川〜横浜間が旧暦同年5月7日に仮開業</td></tr>
+            <tr><td><strong>区間・距離</strong></td><td>新橋（旧汐留）〜横浜（現・JR桜木町駅）、約29km</td></tr>
+            <tr><td><strong>所要時間</strong></td><td>53分</td></tr>
+            <tr><td><strong>運賃</strong></td><td>最も安い等級でも現在の貨幣価値で4,000円以上にあたり、庶民には大変高価</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03 Takanawa & Morel -->
+    <section class="sec" id="takanawa">
+      <div class="sec-head"><span class="sec-num">03</span><h2>現場の壁と技術移転：兵部省用地・高輪築堤とモレル</h2></div>
+      <h3>兵部省用地との対立から生まれた「高輪築堤」</h3>
+      <div class="fact-grid">
+        <div class="fact-box">
+          <div class="fact-k">土地の中身（海防の要衝）</div>
+          <div class="fact-v">高輪の兵部省用地には、1868年に旧幕府から引き渡された軍艦「富士山艦」の宿営拠点（高輪富士艦宿陣所）が置かれていた。</div>
+        </div>
+        <div class="fact-box">
+          <div class="fact-k">1870年6〜7月の対立</div>
+          <div class="fact-v">6月8日に大蔵省が測量のため引き渡しを要求するも、兵部省は6月10日に拒否。7月の太政官命令後も7月24日に猶予を願い出た。</div>
+        </div>
+        <div class="fact-box">
+          <div class="fact-k">海上ルート「高輪築堤」へ</div>
+          <div class="fact-v">旧薩摩藩邸もあり平坦地が乏しく陸地取得を断念。田町駅北〜旧品川停車場の約2.7kmに海上の堤防を築いた（2019年遺構発見、現・国指定史跡）。</div>
+        </div>
+      </div>
+      <p class="caption">※当時は軍備優先を唱える西郷隆盛や、住民・人力車夫からの反発も存在しました。</p>
+
+      <h3>お雇い外国人エドモンド・モレルの3大貢献</h3>
+      <p>大隈重信・伊藤博文らがお雇い外国人を招いた狙いは、<strong>「経営や資本は自国で握ったまま、最先端技術だけを学ぶ」</strong>点にありました。</p>
+      <div class="mech-grid">
+        <div class="mech-item"><div class="mech-n">1</div><div><div class="mech-title">日本初の鉄道の測量・設計・建設監督</div><div class="mech-body">1870年にイギリスから招へいされ、建築師長として汐留付近から測量を開始し、新橋〜横浜間の設計・着工を主導。</div></div></div>
+        <div class="mech-item"><div class="mech-n">2</div><div><div class="mech-title">「工部省」設立の建言と技術継承</div><div class="mech-body">モレルの提言で1870年に鉄道・鉱山・工作機械を統括する工部省が発足。ロンドンで学んだ井上勝が鉄道頭に抜擢され、日本人への技術継承が進みました。</div></div></div>
+        <div class="mech-item"><div class="mech-n">3</div><div><div class="mech-title">軌間（狭軌 1,067mm）選定への関与</div><div class="mech-body">1870年にモレルが大隈重信と会見した際、モレルの主張に沿って大隈の判断で狭軌（1,067mm）が選ばれたとされています。</div></div></div>
+      </div>
+      <p>モレルは工事半ばの1871年に病死し、後任としてオリエンタルバンク推薦の土木技師リチャード・ボイルが1872年に来日。国立公文書館『太政類典』には、5年契約（3年で退職可）・初年2,400ポンド、2年目2,700ポンド、3〜5年目3,000ポンドという高額契約（政府の鉄道建設予算＝工部省の定額金から支給）の記録が残っています。</p>
+    </section>
+
+    <!-- 04 The 9% Foreign Bond -->
+    <section class="sec" id="bond">
+      <div class="sec-head"><span class="sec-num">04</span><h2>九分利付外国公債（1870年）の条件と「98%発行」の意味</h2></div>
+
+      <div class="bond-flow">
+        <div class="bond-flow-title">発行価格 98%（アンダーパー）で投資家が受け取るキャッシュフロー</div>
+        <div class="bond-cards">
+          <div class="bond-step s1">
+            <div class="bond-k">買うとき</div>
+            <div class="bond-v">98ポンド</div>
+            <div class="bond-s">額面100ポンドの債券を<br>2%引きで購入</div>
+          </div>
+          <div class="bond-arrow" aria-hidden="true">→</div>
+          <div class="bond-step s2">
+            <div class="bond-k">毎年</div>
+            <div class="bond-v">利息 9ポンド</div>
+            <div class="bond-s">額面100ポンドに対して<br>年9%（九分利）</div>
+          </div>
+          <div class="bond-arrow" aria-hidden="true">→</div>
+          <div class="bond-step s3">
+            <div class="bond-k">償還時</div>
+            <div class="bond-v">100ポンド</div>
+            <div class="bond-s">額面どおり返還<br>（＋2ポンドの差益）</div>
+          </div>
+        </div>
+        <p class="bond-foot">98ポンドの払込に対して「毎年9ポンド＋最後に2ポンド」が戻るため、実質利回り（約9.28%）は表面利率9%よりやや高くなります。表面金利を切りの良い数字に保ったまま、売出価格で「お買い得感」を微調整する定番手法です。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>項目</th><th>条件・内容</th></tr></thead>
+          <tbody>
+            <tr><td><strong>発行日・場所</strong></td><td>1870年4月23日（旧暦3月23日）、ロンドンで募集（日本初の外国公債）</td></tr>
+            <tr><td><strong>発行額</strong></td><td>100万ポンド（488万円、当時の公債換算1ポンド＝4.88円）</td></tr>
+            <tr><td><strong>表面利率</strong></td><td>年9%（九分利）</td></tr>
+            <tr><td><strong>発行価格</strong></td><td>額面の98%（100ポンドあたり98ポンド）</td></tr>
+            <tr><td><strong>応募者利回り</strong></td><td><strong>9.279%</strong>（財務省『国債統計年報』）。富田俊基氏のレポートでは平均残存利回りを単利9.447%・複利8.989%と算出</td></tr>
+            <tr><td><strong>担保</strong></td><td>関税収入と鉄道純益</td></tr>
+            <tr><td><strong>償還方法</strong></td><td>3年据え置きののち1873年8月から10年間、毎年抽選による均等償還。<strong>1882年に完済</strong></td></tr>
+            <tr><td><strong>実手取額</strong></td><td><span class="mi">未確認</span>手数料差引後の実手取額は未確認</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 05 Lay trouble & 70,000 GBP settlement -->
+    <section class="sec" id="lay">
+      <div class="sec-head"><span class="sec-num">05</span><h2>レイの無断公募トラブルと解約金7万ポンドの内訳</h2></div>
+      <div class="mech-grid">
+        <div class="mech-item"><div class="mech-n">1</div><div><div class="mech-title">当初の私募契約（1869年12月14日）</div><div class="mech-body">日本政府はホレーショ・ネルソン・レイと、金利12%で「1人または数人の債主」から100万ポンドを借りる契約を締結。国内の反発や海外での評判を気にし、表に出さない私的借款にするつもりでした。</div></div></div>
+        <div class="mech-item"><div class="mech-n">2</div><div><div class="mech-title">レイの無断公募（1870年4月23日）</div><div class="mech-body">帰国したレイは私的借款の出し手を見つけられず、パリのエミール・エルランジェ商会引受・ヘンリー・シュローダー商会募集の年9%公募債として、ロンドン証券取引所で目論見書を出して売り出しました。</div></div></div>
+        <div class="mech-item"><div class="mech-n">3</div><div><div class="mech-title">政府の激怒とオリエンタルバンクへの切替え（6月22日）</div><div class="mech-body">電報がなく日本に届いたのは約2か月後の6月18日ごろ。伊藤博文らは「陰密に調達すべきところを新聞で公募した」と非難し、6月22日に事後処理と担保送金の全権をレイからオリエンタルバンクへ切り替えました。</div></div></div>
+        <div class="mech-item"><div class="mech-n">4</div><div><div class="mech-title">債券の有効承認と示談決着（1870年12月6日）</div><div class="mech-body">すでにロンドンで売り終わっていたため、取り消せば日本の信用が崩れると判断し、年9%の公募債はそのまま有効と承認。資金管理・利払い・元本返済・鉄道資材手配の実務はオリエンタルバンクへ移管し、12月6日の解約同意書でレイを解任しました。</div></div></div>
+      </div>
+
+      <h3>解約金・募集費 合計7万ポンド（起債額の7%）の内訳</h3>
+      <div class="bars">
+        <div class="bar-row"><div class="bar-label">レイ本人</div><div class="bar-track"><div class="bar-fill" style="width:18.6%"></div></div><div class="bar-val">1万3,000ポンド（約6万3,440円）</div></div>
+        <div class="bar-row"><div class="bar-label">エミール・エルランジェ商会</div><div class="bar-track"><div class="bar-fill" style="width:81.4%"></div></div><div class="bar-val">5万7,000ポンド（約27万8,160円）</div></div>
+        <div class="bar-row em"><div class="bar-label">合計（100万ポンドの7%）</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">7万ポンド（約34万1,600円）</div></div>
+      </div>
+      <p>円換算は当時の公債換算1ポンド＝4.88円によるものです。交渉ではオリエンタルバンク側が当初6万2,000ポンドを提示し、事務弁護士の計算で7万ポンドへ引き上げられました。レイは代理人（トロートマン）分として1,000ポンドの上乗せを求めましたが日本側が拒否して7万ポンドで決着。なお、レイは1863年に清朝で総税務司を解任された際（レイ・オズボーン艦隊事件）にも、清朝政府から1万4,000ポンドの手切れ金を受け取っていました。</p>
+    </section>
+
+    <!-- 06 Private Railway Ordinance & State vs Private -->
+    <section class="sec" id="ordinance">
+      <div class="sec-head"><span class="sec-num">06</span><h2>私設鉄道条例（1887年）と「官と民の振り子」</h2></div>
+      <p><strong>私設鉄道条例（1887年5月18日公布・明治20年勅令第12号）</strong>は、日本で初めて民営鉄道の設立・敷設免許・監督のルールを定めた法令です。ゼロからブームを作ったのではなく、すでに始まっていた鉄道熱に公式ルールが整ったことで一気に火がつきました。</p>
+      <div class="fact-grid">
+        <div class="fact-box"><div class="fact-k">背景</div><div class="fact-v">政府の財政難で官設鉄道が進みにくい中、1881年設立の日本初の私鉄「日本鉄道会社」が好実績を上げ、1886〜1889年の企業勃興期に投資機運が過熱。</div></div>
+        <div class="fact-box"><div class="fact-k">手続きの明文化</div><div class="fact-v">発起人5人以上が集まり、社名・路線・資本金・収支概算を記した起業目論見書を地方庁経由で政府に出して免許を受ける仕組みを初めて規定。</div></div>
+        <div class="fact-box"><div class="fact-k">ブームの加速</div><div class="fact-v">九州鉄道（門司〜熊本）・両毛鉄道（前橋〜小山）・甲武鉄道（新宿〜八王子）などが相次いで免許され営業距離が急伸（地上の私鉄が対象。民間地下鉄は1920年設立・1927年開業＝テーマ04参照）。</div></div>
+      </div>
+
+      <h3>補足視点：日本は「国策」が多いのか<span class="c-badge">見取り図・確からしさC</span></h3>
+      <div class="callout navy">
+        <div class="callout-lead">国策一辺倒ではなく、要所で国が骨格を握り直す「官と民の振り子」</div>
+        <ul class="bullet-list" style="margin-bottom:6px">
+          <li><strong>後発近代化</strong>：明治政府は外債を借りてでも国家主導で骨格を作る必要があり、同じ後発国のドイツも鉄道国有化など国策色が強かった。</li>
+          <li><strong>軍事と防災の圧力</strong>：1906年の鉄道国有化や1941年の営団統合など、バラバラの民間では対応しにくい局面で国が束ねた。</li>
+          <li><strong>逆に民間色が強い分野</strong>：東急・阪急・近鉄のように民間が鉄道と沿線不動産を一体経営する都市私鉄モデルは世界的にも珍しい。</li>
+        </ul>
+        <p class="caption" style="margin:0">※この見取り図は元データにおいて検索なし（記憶ベース・確からしさC）で整理されたものであり、欧米との具体的比較データは未確認です。</p>
+      </div>
+    </section>
+
+    <!-- 07 Unknown -->
+    <section class="sec" id="unknown">
+      <div class="sec-head"><span class="sec-num">07</span><h2>確かめられなかった点（未確認事項）</h2></div>
+      <ul class="unknown-list">
+        <li><span class="mi">未確認</span>九分利付外国公債（1870年）における、手数料差引後の実手取額。</li>
+        <li><span class="mi">未確認</span>「日本は国策が多いのか」に関する、欧米諸国との具体的な比較データ。</li>
+      </ul>
+    </section>
+
+    <!-- 08 Sources -->
+    <section class="sec" id="sources">
+      <div class="sec-head"><span class="sec-num">08</span><h2>出典一覧（2026-12-21 JST 確認）</h2></div>
+      <p class="caption">A＝一次資料・公的機関、B＝研究論文・二次資料。</p>
+      <div class="source-list">
+        <a class="src-card" href="https://www.archives.go.jp/learning/archive_collection_3/collection_5/" target="_blank" rel="noopener noreferrer"><span class="src-idx">1</span><span class="src-body"><span>日本最初の鉄道 新橋横浜間鉄道開業（国立公文書館）<span class="mark markA">A</span></span><span class="src-host">archives.go.jp</span></span></a>
+        <a class="src-card" href="https://kaikou.yokohama-history.org/kotohajime-qa/qa/" target="_blank" rel="noopener noreferrer"><span class="src-idx">2</span><span class="src-body"><span>よこはま歴史Q&amp;A（横浜開港資料館）<span class="mark markA">A</span></span><span class="src-host">kaikou.yokohama-history.org</span></span></a>
+        <a class="src-card" href="https://www.waseda.jp/inst/weekly/news/2023/04/20/106178" target="_blank" rel="noopener noreferrer"><span class="src-idx">3</span><span class="src-body"><span>大隈重信と高輪築堤（早稲田ウィークリー、2023-04-20）<span class="mark markB">B</span></span><span class="src-host">waseda.jp</span></span></a>
+        <a class="src-card" href="https://www.jacar.archives.go.jp/das/meta/A15070818700" target="_blank" rel="noopener noreferrer"><span class="src-idx">4</span><span class="src-body"><span>太政類典「京浜間轍路建築拒絶処分」（国立公文書館・JACAR）<span class="mark markA">A</span></span><span class="src-host">jacar.archives.go.jp</span></span></a>
+        <a class="src-card" href="https://www.archives.go.jp/learning/archive_collection_3/collection_2/" target="_blank" rel="noopener noreferrer"><span class="src-idx">5</span><span class="src-body"><span>鉄道製造ニ付高輪町兵部省用地ヲ引渡伺（国立公文書館・公文録）<span class="mark markA">A</span></span><span class="src-host">archives.go.jp</span></span></a>
+        <a class="src-card" href="https://www.bunka.go.jp/prmagazine/rensai/news/news_003.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">6</span><span class="src-body"><span>高輪築堤跡の史跡指定について（文化庁 ぶんかる、2021-08-23）<span class="mark markA">A</span></span><span class="src-host">bunka.go.jp</span></span></a>
+        <a class="src-card" href="https://www.ndl.go.jp/kaleido/entry/32/1.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">7</span><span class="src-body"><span>開業前夜｜本の万華鏡 第32回（国立国会図書館）<span class="mark markA">A</span></span><span class="src-host">ndl.go.jp</span></span></a>
+        <a class="src-card" href="https://www.ndl.go.jp/france/jp/part1/s2_1.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">8</span><span class="src-body"><span>1. 大規模官営工場の建設｜近代日本とフランス（国立国会図書館）<span class="mark markA">A</span></span><span class="src-host">ndl.go.jp</span></span></a>
+        <a class="src-card" href="https://www.archives.go.jp/learning/archive_collection_3/collection_3/" target="_blank" rel="noopener noreferrer"><span class="src-idx">9</span><span class="src-body"><span>建築技長英人ボイル雇入（国立公文書館）<span class="mark markA">A</span></span><span class="src-host">archives.go.jp</span></span></a>
+        <a class="src-card" href="https://www.archives.go.jp/exhibition/digital/2007_01/shigenobu_okuma/archive01_01.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">10</span><span class="src-body"><span>明治宰相列伝：大隈重信（国立公文書館）<span class="mark markA">A</span></span><span class="src-host">archives.go.jp</span></span></a>
+        <a class="src-card" href="https://www.mof.go.jp/jgbs/publication/annual_report/2024/2024nenpou09.pdf" target="_blank" rel="noopener noreferrer"><span class="src-idx">11</span><span class="src-body"><span>国債統計年報 2024年度版 第7部（財務省）<span class="mark markA">A</span></span><span class="src-host">mof.go.jp</span></span></a>
+        <a class="src-card" href="https://www.imes.boj.or.jp/jp/historical/kinyushi/nenpyo1868_1912.pdf" target="_blank" rel="noopener noreferrer"><span class="src-idx">12</span><span class="src-body"><span>年表 明治元年から明治45年（日本銀行金融研究所）<span class="mark markA">A</span></span><span class="src-host">imes.boj.or.jp</span></span></a>
+        <a class="src-card" href="https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&amp;itemId=info%3Andljp%2Fpid%2F8199368" target="_blank" rel="noopener noreferrer"><span class="src-idx">13</span><span class="src-body"><span>明治維新期の財政と国債（富田俊基、知的資産創造 2005年1月号）<span class="mark markB">B</span></span><span class="src-host">dl.ndl.go.jp</span></span></a>
+        <a class="src-card" href="https://osu.repo.nii.ac.jp/records/818" target="_blank" rel="noopener noreferrer"><span class="src-idx">14</span><span class="src-body"><span>中村尚史先生の書評に答える（林田治男、2011年、解約金7万ポンド）<span class="mark markB">B</span></span><span class="src-host">osu.repo.nii.ac.jp</span></span></a>
+        <a class="src-card" href="https://www.digital.archives.go.jp/file/en/156274" target="_blank" rel="noopener noreferrer"><span class="src-idx">15</span><span class="src-body"><span>私設鉄道条例・御署名原本・明治二十年・勅令第十二号（国立公文書館）<span class="mark markA">A</span></span><span class="src-host">digital.archives.go.jp</span></span></a>
+        <a class="src-card" href="https://www.ndl.go.jp/kaleido/entry/32/3.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">16</span><span class="src-body"><span>第2章 産業｜本の万華鏡 第32回（国立国会図書館）<span class="mark markA">A</span></span><span class="src-host">ndl.go.jp</span></span></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="pager">
+  <div class="pager-box">
+    <div class="pager-label">SERIES NAVIGATION — 全5テーマ</div>
+    <nav class="pager-links" aria-label="シリーズ一覧">
+      <a href="p1797897600001.html"><span class="pn">01</span>日本の都市構造と駅前・繁華街の成り立ち</a>
+      <a href="p1797897600002.html"><span class="pn">02</span>街道・川・鉄道網でみる東京と日本の交通インフラ</a>
+      <a class="cur" href="p1797897600003.html"><span class="pn">03</span>明治の官設鉄道と九分利付外国公債のファイナンス</a>
+      <a href="p1797897600004.html"><span class="pn">04</span>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</a>
+      <a href="p1797897600005.html"><span class="pn">05</span>ロンドン地下鉄の黎明期と起業家列伝</a>
+    </nav>
+  </div>
+  <p class="foot-note">2026年12月21日 JST 確認済みの資料をもとに再構成。年号は西暦、金額はポンド・円・万円表記、未確認事項は明記しています。</p>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll(".toc-mobile a").forEach(a => {
+    a.addEventListener("click", function(){
+      const d = a.closest("details");
+      if(d) d.open = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

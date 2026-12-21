@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本の都市構造と駅前・繁華街の成り立ち</title>
+<meta name="description" content="駅前が繁華街になる街・ならない街、旧商業地が駅へ移った街と動かなかった街、渋谷・仙台・札幌ススキノの成り立ちを16都市の比較データと図解で整理。">
+<style>
+:root{
+  --bg:#f6f4ef;
+  --surface:#ffffff;
+  --surface-alt:#f1ede4;
+  --ink:#1b1d1f;
+  --ink-soft:#575c63;
+  --line:#e2ddd2;
+  --brand:#1d3557;
+  --brand-dark:#122238;
+  --accent:#b83b2a;
+  --accent-soft:#fbf0ee;
+  --teal:#23635a;
+  --teal-soft:#eaf4f1;
+  --gold:#9a6b24;
+  --gold-soft:#faf3e3;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",Georgia,serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",-apple-system,BlinkMacSystemFont,sans-serif;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.8;overflow-x:hidden}
+a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--accent)}
+img,svg{max-width:100%;height:auto}
+
+/* Top bar */
+.topbar{background:var(--brand-dark);color:#e8edf3;border-bottom:1px solid rgba(255,255,255,.12);font-size:12.5px}
+.topbar-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.series-badge{letter-spacing:.12em;font-weight:600;color:#d9b677;white-space:nowrap}
+.series-menu{position:relative}
+.series-menu summary{list-style:none;cursor:pointer;padding:4px 10px;border:1px solid rgba(255,255,255,.26);border-radius:999px;font-size:12px;color:#f3f6f9;user-select:none;white-space:nowrap}
+.series-menu summary::-webkit-details-marker{display:none}
+.series-menu[open] summary{background:rgba(255,255,255,.14)}
+.series-drop{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 32px));background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;z-index:50}
+.series-drop a{display:flex;gap:8px;align-items:baseline;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.45}
+.series-drop a:hover{background:var(--surface-alt)}
+.series-drop a.cur{background:var(--brand);color:#fff;font-weight:600}
+.series-drop .num{font-variant-numeric:tabular-nums;font-weight:700;opacity:.75;flex:0 0 auto}
+
+/* Hero */
+.hero{background:linear-gradient(150deg,var(--brand-dark) 0%,var(--brand) 65%,#2b4a6f 100%);color:#f7f5f0;padding:34px 16px 32px;border-bottom:3px solid #d9b677}
+.hero-in{max-width:1100px;margin:0 auto}
+.hero-kicker{font-size:12px;letter-spacing:.14em;color:#e4c589;margin-bottom:8px;font-weight:600}
+.hero h1{font-family:var(--serif);font-size:clamp(24px,4.5vw,38px);line-height:1.32;font-weight:600;margin:0 0 12px;letter-spacing:.01em}
+.hero-lead{margin:0 0 22px;max-width:760px;font-size:14.5px;line-height:1.75;color:#dce4ee}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:860px}
+.kpi-box{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 13px}
+.kpi-box .k-label{font-size:11.5px;color:#cbd6e4;line-height:1.35}
+.kpi-box .k-val{font-family:var(--serif);font-size:clamp(18px,3vw,23px);font-weight:700;color:#fff;line-height:1.25;margin-top:3px}
+.kpi-box .k-note{font-size:11.5px;color:#d9b677;margin-top:2px;line-height:1.35}
+
+/* Layout */
+.shell{max-width:1100px;margin:0 auto;padding:20px 16px 56px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.toc-aside{position:sticky;top:16px}
+.toc-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.toc-title{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--brand);margin:0 0 8px}
+.toc-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px;line-height:1.45}
+.toc-list a{display:flex;gap:8px;padding:4px 6px;border-radius:6px;text-decoration:none;color:var(--ink-soft)}
+.toc-list a:hover,.toc-list a.active{background:var(--surface-alt);color:var(--brand);font-weight:600}
+.toc-list .tn{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700;flex:0 0 auto}
+
+.toc-mobile{display:none;margin-bottom:16px}
+.toc-mobile details{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.toc-mobile summary{padding:11px 14px;font-size:13.5px;font-weight:700;color:var(--brand);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile summary::after{content:"＋";font-size:15px;color:var(--accent)}
+.toc-mobile details[open] summary::after{content:"－"}
+.toc-mobile .toc-list{padding:0 10px 12px}
+
+.main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+
+/* Sections */
+.sec{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 24px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 16px}
+.sec-num{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.sec-head h2{font-family:var(--serif);font-size:clamp(19px,2.8vw,24px);font-weight:600;margin:0;line-height:1.35;color:var(--ink)}
+.sec h3{font-family:var(--serif);font-size:17.5px;font-weight:600;margin:22px 0 8px;color:var(--brand)}
+.sec p{margin:0 0 12px}
+.sec p:last-child{margin-bottom:0}
+.caption{font-size:12.5px;color:var(--ink-soft);margin:0 0 12px;line-height:1.6}
+
+/* Callout */
+.callout{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:15px 17px;margin:0 0 14px}
+.callout.teal{background:var(--teal-soft);border-left-color:var(--teal)}
+.callout-lead{font-family:var(--serif);font-weight:700;font-size:16.5px;color:var(--accent);margin:0 0 6px}
+.callout.teal .callout-lead{color:var(--teal)}
+.callout p{margin:0;font-size:14.5px}
+
+/* Schematic SVG box */
+.diagram-card{background:var(--surface-alt);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.diagram-title{font-size:13px;font-weight:700;color:var(--brand);margin:0 0 10px}
+.schema-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.schema-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.schema-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.schema-tag.t1{background:var(--accent-soft);color:var(--accent)}
+.schema-tag.t2{background:var(--teal-soft);color:var(--teal)}
+.schema-tag.t3{background:var(--gold-soft);color:var(--gold)}
+.schema-item h4{font-family:var(--serif);font-size:15px;margin:0 0 6px;color:var(--ink)}
+.schema-item p{font-size:13px;line-height:1.6;color:var(--ink-soft);margin:6px 0 0}
+
+/* Bar chart */
+.bars{display:grid;gap:9px;margin:12px 0 14px}
+.bar-row{display:grid;grid-template-columns:minmax(165px,245px) 1fr 68px;gap:10px;align-items:center;font-size:13.5px}
+.bar-label{line-height:1.35;color:var(--ink)}
+.bar-track{height:16px;background:#ece7dc;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#315b84,var(--brand))}
+.bar-row.em .bar-label{font-weight:700;color:var(--accent)}
+.bar-row.em .bar-fill{background:linear-gradient(90deg,#d25946,var(--accent))}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+
+/* Filters */
+.controls{display:grid;gap:10px;margin:0 0 14px}
+.controls-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search-input{flex:1 1 200px;min-width:0;padding:9px 14px;border:1px solid #cfc8b8;border-radius:999px;font:inherit;font-size:14px;background:#fff}
+.search-input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.count-pill{font-size:12.5px;color:var(--ink-soft);background:var(--surface-alt);padding:5px 11px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid #cfc8b8;background:#fff;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+
+/* Responsive data table / mobile card view */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin:10px 0 14px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.tbl th{background:var(--surface-alt);text-align:left;font-weight:700;padding:10px 11px;border-bottom:1px solid #d7d0c2;white-space:nowrap;color:var(--brand-dark)}
+table.tbl td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+table.tbl tbody tr:last-child td{border-bottom:none}
+table.tbl tbody tr:nth-child(even){background:#faf8f4}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.b-station{background:var(--teal-soft);color:var(--teal)}
+.b-town{background:var(--gold-soft);color:var(--gold)}
+.b-mid{background:#e9eef5;color:var(--brand)}
+.b-sub{background:var(--accent-soft);color:var(--accent)}
+
+/* Mobile cards for dense 16-city explorer */
+.city-cards{display:none;gap:10px}
+.city-card{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff}
+.city-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.city-name{font-family:var(--serif);font-weight:700;font-size:16px}
+.city-meta{font-size:12.5px;color:var(--brand);font-weight:600;margin-bottom:6px}
+.city-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:0}
+
+/* Mechanism list */
+.mech-grid{display:grid;gap:10px;margin:10px 0}
+.mech-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#faf9f6}
+.mech-n{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:2px}
+.mech-title{font-weight:700;color:var(--ink);margin-bottom:3px;font-size:14.5px}
+.mech-body{font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+
+/* Move vs Stay comparison */
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 16px}
+.split-col{display:grid;gap:10px;align-content:start}
+.split-head{font-family:var(--serif);font-size:15.5px;font-weight:700;padding:8px 12px;border-radius:8px;margin:0}
+.split-head.moved{background:var(--teal-soft);color:var(--teal)}
+.split-head.stayed{background:var(--gold-soft);color:var(--gold)}
+.city-note{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff}
+.city-note.moved{border-left:3px solid var(--teal)}
+.city-note.stayed{border-left:3px solid var(--gold)}
+.cn-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cn-name{font-family:var(--serif);font-weight:700;font-size:16px}
+.cn-dist{font-size:12px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.cn-pair{font-size:12.5px;color:var(--ink-soft);margin:2px 0 6px}
+.cn-body{font-size:13.5px;line-height:1.6;margin:0}
+
+.factor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.factor{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#faf9f6}
+.factor-k{font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:2px}
+.factor-t{font-weight:700;font-size:14px;margin-bottom:4px}
+.factor p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:0}
+
+/* Case study tabs */
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab-btn{font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-alt);color:var(--ink-soft);cursor:pointer}
+.tab-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.case-panel{display:none}
+.case-panel.on{display:block}
+.fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;margin:10px 0 14px}
+.fact-box{background:var(--surface-alt);border-radius:10px;padding:11px 13px}
+.fact-k{font-size:11.5px;color:var(--ink-soft);margin-bottom:2px}
+.fact-v{font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.45}
+
+/* Timeline */
+.timeline{list-style:none;margin:12px 0;padding:0 0 0 20px;border-left:2px solid #d5ccb9}
+.timeline li{position:relative;padding:0 0 14px 14px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.tl-year{font-size:12.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.tl-title{font-weight:700;font-size:14.5px;margin:1px 0 2px}
+.tl-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+
+/* Q&A cards */
+.qa-grid{display:grid;gap:10px;margin:14px 0 0}
+.qa-card{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#faf9f6}
+.qa-q{font-weight:700;color:var(--brand);font-size:14.5px;margin-bottom:5px}
+.qa-a{font-size:13.5px;line-height:1.7;margin:0}
+
+/* Unknown & Sources */
+.mi{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:4px;vertical-align:1px}
+.unknown-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.unknown-list li{padding:10px 13px;background:#faf9f6;border:1px solid var(--line);border-radius:9px;font-size:13.5px;line-height:1.6}
+
+.source-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin:10px 0 12px}
+.src-card{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.45}
+.src-card:hover{border-color:var(--brand);background:#faf9f6}
+.src-idx{width:22px;height:22px;border-radius:50%;background:var(--surface-alt);color:var(--ink-soft);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+.src-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.src-host{font-size:11.5px;color:var(--ink-soft)}
+.mark{display:inline-block;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:4px;margin-left:5px;vertical-align:1px}
+.markA{background:var(--teal-soft);color:var(--teal)}
+.markB{background:var(--gold-soft);color:var(--gold)}
+
+/* Series pager */
+.pager{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.pager-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:12px}
+.pager-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ink-soft)}
+.pager-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pager-links a{display:block;padding:9px 10px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);font-size:12px;line-height:1.45;background:#faf9f6}
+.pager-links a:hover{border-color:var(--brand)}
+.pager-links a.cur{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.pager-links .pn{display:block;font-size:11px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.pager-links a.cur .pn{color:#e4c589}
+.foot-note{font-size:12px;color:var(--ink-soft);margin-top:12px;line-height:1.6}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-top:16px}
+  .toc-aside{display:none}
+  .toc-mobile{display:block}
+  .pager-links{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  body{font-size:15px}
+  .hero{padding:24px 16px 24px}
+  .kpi-strip{grid-template-columns:1fr}
+  .sec{padding:20px 15px}
+  .schema-grid,.split-grid,.factor-grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:1fr auto;gap:4px 8px}
+  .bar-track{grid-column:1 / -1;order:3;height:13px}
+  .city-table-wrap{display:none}
+  .city-cards{display:grid}
+  .pager-links{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <span class="series-badge">SERIES 01 / 05 ・ 都市と交通</span>
+    <details class="series-menu">
+      <summary>全5テーマを切替</summary>
+      <div class="series-drop">
+        <a class="cur" href="p1797897600001.html"><span class="num">01</span><span>日本の都市構造と駅前・繁華街の成り立ち</span></a>
+        <a href="p1797897600002.html"><span class="num">02</span><span>街道・川・鉄道網でみる東京と日本の交通インフラ</span></a>
+        <a href="p1797897600003.html"><span class="num">03</span><span>明治の官設鉄道と九分利付外国公債のファイナンス</span></a>
+        <a href="p1797897600004.html"><span class="num">04</span><span>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</span></a>
+        <a href="p1797897600005.html"><span class="num">05</span><span>ロンドン地下鉄の黎明期と起業家列伝</span></a>
+      </div>
+    </details>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-kicker">URBAN GEOGRAPHY &amp; RAIL HISTORY ・ 2026-12-21 確認</div>
+    <h1>日本の都市構造と駅前・繁華街の成り立ち</h1>
+    <p class="hero-lead">駅前そのものが繁華街になる街と、駅から1〜2km離れた旧市街に中心が残る街。全国16都市の比較から、旧商業地が動いた街・動かなかった街の条件、渋谷・仙台・札幌ススキノの実例までを整理します。</p>
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="k-label">旧城下町67都市の典型距離</div>
+        <div class="k-val">0.8〜1.2 km</div>
+        <div class="k-note">本町通り〜駅の直線距離（新谷・堤, 1987）</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">分離型の代表レンジ（11都市）</div>
+        <div class="k-val">0.89〜2.26 km</div>
+        <div class="k-note">最長は京都 2.26km・熊本 2.21km</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">ススキノの成立順序</div>
+        <div class="k-val">1871年 → 1971年</div>
+        <div class="k-note">歓楽街が先、100年後に地下鉄駅が到着</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc-aside" aria-label="目次">
+    <nav class="toc-box">
+      <div class="toc-title">CONTENTS</div>
+      <ol class="toc-list">
+        <li><a href="#conclusion"><span class="tn">01</span><span>結論：街が先か、駅が先か</span></a></li>
+        <li><a href="#distance"><span class="tn">02</span><span>駅から繁華街までの距離</span></a></li>
+        <li><a href="#compare"><span class="tn">03</span><span>全国16都市の比較</span></a></li>
+        <li><a href="#why"><span class="tn">04</span><span>違いを生む5つの要因</span></a></li>
+        <li><a href="#shift"><span class="tn">05</span><span>駅へ移った街・動かなかった街</span></a></li>
+        <li><a href="#cases"><span class="tn">06</span><span>ケーススタディ（渋谷・仙台・札幌）</span></a></li>
+        <li><a href="#boutique"><span class="tn">07</span><span>札幌にブティック通りがない理由</span></a></li>
+        <li><a href="#unknown"><span class="tn">08</span><span>確かめられなかった点</span></a></li>
+        <li><a href="#sources"><span class="tn">09</span><span>出典一覧</span></a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="toc-mobile">
+      <details>
+        <summary>目次を開く（全9セクション）</summary>
+        <ol class="toc-list">
+          <li><a href="#conclusion"><span class="tn">01</span><span>結論：街が先か、駅が先か</span></a></li>
+          <li><a href="#distance"><span class="tn">02</span><span>駅から繁華街までの距離</span></a></li>
+          <li><a href="#compare"><span class="tn">03</span><span>全国16都市の比較</span></a></li>
+          <li><a href="#why"><span class="tn">04</span><span>違いを生む5つの要因</span></a></li>
+          <li><a href="#shift"><span class="tn">05</span><span>駅へ移った街・動かなかった街</span></a></li>
+          <li><a href="#cases"><span class="tn">06</span><span>ケーススタディ（渋谷・仙台・札幌）</span></a></li>
+          <li><a href="#boutique"><span class="tn">07</span><span>札幌にブティック通りがない理由</span></a></li>
+          <li><a href="#unknown"><span class="tn">08</span><span>確かめられなかった点</span></a></li>
+          <li><a href="#sources"><span class="tn">09</span><span>出典一覧</span></a></li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- 01 Conclusion -->
+    <section class="sec" id="conclusion">
+      <div class="sec-head"><span class="sec-num">01</span><h2>結論：街が先か、駅が先か</h2></div>
+      <div class="callout">
+        <div class="callout-lead">鉄道より前に中心市街地があった都市ほど、駅と繁華街が離れやすい</div>
+        <p>城下町や港町のように鉄道以前から街が成立していた都市では、明治期の駅が市街地の外れに置かれ、旧来の繁華街と駅が1〜2kmほど離れたまま残りやすい傾向があります。一方、駅の開業後に育った街や駅前再開発で軸が移った街では、駅前そのものが繁華街になります。</p>
+      </div>
+      <p>札幌・ススキノはその両面を持つ好例です。JR札幌駅（1880年開業）から地下鉄すすきの駅までは営業キロで1.2kmありJRの駅前ではありませんが、1871年に開拓使が市街南寄りに計画的に置いた「薄野遊郭」の真ん中へ、1971年12月16日開業の地下鉄南北線が乗り入れたことで、「後から駅が繁華街に来た」構造が成立しました。</p>
+
+      <div class="diagram-card">
+        <div class="diagram-title">日本の都市における「駅と繁華街」3つの基本構造</div>
+        <div class="schema-grid">
+          <div class="schema-item">
+            <span class="schema-tag t1">街が先（分離型）</span>
+            <h4>旧市街 ⇄ 1〜2km ⇄ 駅</h4>
+            <svg viewBox="0 0 220 56" role="img" aria-label="旧市街と駅が1〜2km離れた分離型">
+              <rect x="4" y="10" width="76" height="36" rx="8" fill="#fbf0ee" stroke="#b83b2a" stroke-width="1.5"/>
+              <text x="42" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2a">旧繁華街</text>
+              <line x1="84" y1="28" x2="136" y2="28" stroke="#999" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="110" y="21" text-anchor="middle" font-size="10.5" fill="#575c63">1〜2km</text>
+              <rect x="140" y="10" width="76" height="36" rx="8" fill="#eef3f8" stroke="#1d3557" stroke-width="1.5"/>
+              <text x="178" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#1d3557">明治の駅</text>
+            </svg>
+            <p>京都・金沢・広島・熊本・新潟など。用地買収のしやすさや地元反対で外れに駅を設置。</p>
+          </div>
+          <div class="schema-item">
+            <span class="schema-tag t2">駅が先・駅が育つ（一致型）</span>
+            <h4>駅を中心に繁華街が形成</h4>
+            <svg viewBox="0 0 220 56" role="img" aria-label="駅を中心に繁華街が広がる一致型">
+              <rect x="22" y="6" width="176" height="44" rx="22" fill="#eaf4f1" stroke="#23635a" stroke-width="1.5"/>
+              <rect x="74" y="14" width="72" height="28" rx="7" fill="#1d3557"/>
+              <text x="110" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">駅＋繁華街</text>
+            </svg>
+            <p>大宮・渋谷・新宿・名古屋・横浜、また旧市街が近く駅前へ広がった静岡・姫路。</p>
+          </div>
+          <div class="schema-item">
+            <span class="schema-tag t3">街が先＋後から地下鉄</span>
+            <h4>歓楽街の直下に新駅が到着</h4>
+            <svg viewBox="0 0 220 56" role="img" aria-label="JR駅と離れた歓楽街の直下に地下鉄駅ができた構造">
+              <rect x="4" y="10" width="60" height="36" rx="8" fill="#eef3f8" stroke="#1d3557" stroke-width="1.5"/>
+              <text x="34" y="32" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d3557">JR駅</text>
+              <line x1="68" y1="28" x2="106" y2="28" stroke="#9a6b24" stroke-width="2"/>
+              <text x="87" y="20" text-anchor="middle" font-size="10" fill="#9a6b24">地下鉄</text>
+              <rect x="110" y="8" width="106" height="40" rx="8" fill="#faf3e3" stroke="#9a6b24" stroke-width="1.5"/>
+              <text x="163" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a6b24">1871年 歓楽街</text>
+              <text x="163" y="41" text-anchor="middle" font-size="10.5" fill="#1b1d1f">＋1971年 地下鉄駅</text>
+            </svg>
+            <p>札幌・ススキノ。JR札幌駅から営業キロ1.2kmの歓楽街に地下鉄南北線が直結。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Distance chart -->
+    <section class="sec" id="distance">
+      <div class="sec-head"><span class="sec-num">02</span><h2>駅から繁華街までの距離（11都市比較）</h2></div>
+      <p class="caption">駅と繁華街の代表地点を座標から算出した直線距離（km）の目安。徒歩距離ではありません。札幌の直線距離（1.49km）は、札幌市交通局の営業キロ（1.2km）とは測り方が異なります。</p>
+      <div class="bars">
+        <div class="bar-row"><div class="bar-label">京都（京都駅〜四条河原町）</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">2.26 km</div></div>
+        <div class="bar-row"><div class="bar-label">熊本（熊本駅〜下通）</div><div class="bar-track"><div class="bar-fill" style="width:97.8%"></div></div><div class="bar-val">2.21 km</div></div>
+        <div class="bar-row"><div class="bar-label">松山（JR松山駅〜大街道）</div><div class="bar-track"><div class="bar-fill" style="width:81.9%"></div></div><div class="bar-val">1.85 km</div></div>
+        <div class="bar-row"><div class="bar-label">新潟（新潟駅〜古町）</div><div class="bar-track"><div class="bar-fill" style="width:80.1%"></div></div><div class="bar-val">1.81 km</div></div>
+        <div class="bar-row"><div class="bar-label">福岡（博多駅〜天神）</div><div class="bar-track"><div class="bar-fill" style="width:76.1%"></div></div><div class="bar-val">1.72 km</div></div>
+        <div class="bar-row"><div class="bar-label">広島（広島駅〜紙屋町）</div><div class="bar-track"><div class="bar-fill" style="width:73.9%"></div></div><div class="bar-val">1.67 km</div></div>
+        <div class="bar-row"><div class="bar-label">金沢（金沢駅〜香林坊）</div><div class="bar-track"><div class="bar-fill" style="width:71.2%"></div></div><div class="bar-val">1.61 km</div></div>
+        <div class="bar-row em"><div class="bar-label">札幌（JR札幌駅〜地下鉄すすきの駅）</div><div class="bar-track"><div class="bar-fill" style="width:65.9%"></div></div><div class="bar-val">1.49 km</div></div>
+        <div class="bar-row"><div class="bar-label">鹿児島（鹿児島中央駅〜天文館）</div><div class="bar-track"><div class="bar-fill" style="width:65.5%"></div></div><div class="bar-val">1.48 km</div></div>
+        <div class="bar-row"><div class="bar-label">仙台（仙台駅〜国分町）</div><div class="bar-track"><div class="bar-fill" style="width:53.1%"></div></div><div class="bar-val">1.20 km</div></div>
+        <div class="bar-row"><div class="bar-label">高知（高知駅〜はりまや橋）</div><div class="bar-track"><div class="bar-fill" style="width:39.4%"></div></div><div class="bar-val">0.89 km</div></div>
+      </div>
+      <p>旧城下町67都市を対象とした土木史研究では、鉄道駅は城下町時代の本町通りから直線で <strong>0.8〜1.2km</strong> 離れている例が多いとされています（新谷洋二・堤佳代、1987年）。</p>
+    </section>
+
+    <!-- 03 National 16-city explorer -->
+    <section class="sec" id="compare">
+      <div class="sec-head"><span class="sec-num">03</span><h2>全国16都市の比較：駅と繁華街の位置関係</h2></div>
+      <p class="caption">都市名・経緯で絞り込みができます。距離は代表地点間の直線距離の目安（札幌のみ営業キロを併記）。</p>
+
+      <div class="controls" id="cityControls">
+        <div class="controls-top">
+          <input type="search" class="search-input" id="citySearch" placeholder="都市名・駅名・経緯で検索（例：熊本、移転、路面電車）" aria-label="都市を検索">
+          <span class="count-pill" id="cityCount">16 / 16 都市</span>
+        </div>
+        <div class="chips" role="group" aria-label="タイプで絞り込み">
+          <button type="button" class="chip on" data-group="*">すべて</button>
+          <button type="button" class="chip" data-group="station">駅が主導（5）</button>
+          <button type="button" class="chip" data-group="mid">中間（1）</button>
+          <button type="button" class="chip" data-group="town">街が先（9）</button>
+          <button type="button" class="chip" data-group="sub">街が先＋地下鉄（1）</button>
+        </div>
+      </div>
+
+      <div class="table-wrap city-table-wrap">
+        <table class="tbl" id="cityTable">
+          <thead>
+            <tr><th>都市</th><th>型</th><th>駅と繁華街</th><th>距離</th><th>確認できた経緯</th></tr>
+          </thead>
+          <tbody id="cityTbody"></tbody>
+        </table>
+      </div>
+      <div class="city-cards" id="cityCards"></div>
+    </section>
+
+    <!-- 04 Why differences happen -->
+    <section class="sec" id="why">
+      <div class="sec-head"><span class="sec-num">04</span><h2>なぜ違いが生まれるか（5つの要因）</h2></div>
+      <div class="mech-grid">
+        <div class="mech-item">
+          <div class="mech-n">1</div>
+          <div><div class="mech-title">鉄道より前に街があったか</div><div class="mech-body">明治期にすでに集落ができていた場所では、鉄道や駅を既成の集落からなるべく離して置いた例が多くみられます（木地節郎「城下町における商業地と駅の位置関係」）。</div></div>
+        </div>
+        <div class="mech-item">
+          <div class="mech-n">2</div>
+          <div><div class="mech-title">駅の用地と地元の反応</div><div class="mech-body">京都では七条周辺が田畑で用地買収が容易だったこと、熊本では地元の反対で郊外の春日に駅が置かれたこと。反対に仙台では、地元が駅を市街地寄りへ引き寄せました。</div></div>
+        </div>
+        <div class="mech-item">
+          <div class="mech-n">3</div>
+          <div><div class="mech-title">旧来の商業地の強さ</div><div class="mech-body">城下町の旧商業地は立地条件が良く、戦後しばらく唯一の大型店だった百貨店も旧商業地に立地したため、中心であり続けた例が多いです（金沢の香林坊・片町など）。</div></div>
+        </div>
+        <div class="mech-item">
+          <div class="mech-n">4</div>
+          <div><div class="mech-title">駅が街を呼び込んだか</div><div class="mech-body">大宮のように駅開業と車両工場（1894年操業）で駅中心にまちが育った例や、旧商業地が駅前へ移って中心が合流した静岡・姫路のような例があります。</div></div>
+        </div>
+        <div class="mech-item">
+          <div class="mech-n">5</div>
+          <div><div class="mech-title">後からの路面電車・地下鉄・再開発</div><div class="mech-body">広島では1912年11月に広島駅〜紙屋町〜相生橋線などの路面電車が開通、熊本では1924年に熊本駅前〜花畑町などの市電が開業、福岡では地下鉄が1983年に博多（仮）駅へ到達し、離れた2核を結ぶ役割を担いました。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Moved vs Stayed -->
+    <section class="sec" id="shift">
+      <div class="sec-head"><span class="sec-num">05</span><h2>旧商業地が「駅へ移った街」と「動かなかった街」</h2></div>
+      <div class="callout teal">
+        <div class="callout-lead">地理（特に距離）は大きく効くが、地理だけでは決まらない</div>
+        <p>最も効くのは距離です。駅前へ広がった静岡・姫路は旧商業地と駅が0.4〜0.7kmと近く、動かなかった金沢・京都・広島・熊本・新潟はおよそ1.6〜2.3km離れています。そこに戦災復興で街区や幹線道路を作り直したか、旧商業地が百貨店や私鉄の集積で強さを保ったかが重なりました。</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="split-col">
+          <h3 class="split-head moved">駅前へ移った・つながった街（0.4〜0.7km）</h3>
+          <div class="city-note moved">
+            <div class="cn-top"><span class="cn-name">静岡</span><span class="cn-dist">約0.4〜0.7 km</span></div>
+            <div class="cn-pair">七間町・呉服町 ⇄ 静岡駅（呉服町まで約0.4km、七間町まで約0.7km）</div>
+            <p class="cn-body">旧商業地から紺屋町、駅前へと隣へ移動。1940年の大火と1945年の空襲後、戦災復興の区画整理と不燃化共同ビルで、駅北口から紺屋町・呉服町へ広がる街区が形成された。</p>
+          </div>
+          <div class="city-note moved">
+            <div class="cn-top"><span class="cn-name">姫路</span><span class="cn-dist">約0.5 km</span></div>
+            <div class="cn-pair">二階町・本町 ⇄ 姫路駅</div>
+            <p class="cn-body">二階町・本町から幸町、駅前へと移動。空襲後の戦災復興の目玉として駅前幹線「大手前通り」（延長830m・幅員50m）を整備し、1955年2月に完成した。</p>
+          </div>
+        </div>
+
+        <div class="split-col">
+          <h3 class="split-head stayed">動かなかった街（1.6〜2.3km）</h3>
+          <div class="city-note stayed">
+            <div class="cn-top"><span class="cn-name">金沢</span><span class="cn-dist">約1.6 km</span></div>
+            <div class="cn-pair">香林坊・片町 ⇄ 金沢駅</div>
+            <p class="cn-body">官公庁地区に近く交通の便と大型店の集積で中心を維持。戦災を免れ古いまちなみが残り、駅（標高約10m）と香林坊（約23m）の間に坂もある。</p>
+          </div>
+          <div class="city-note stayed">
+            <div class="cn-top"><span class="cn-name">京都</span><span class="cn-dist">約2.3 km</span></div>
+            <div class="cn-pair">四条河原町 ⇄ 京都駅</div>
+            <p class="cn-body">大規模な戦災を免れた。1963年に阪急が河原町まで延伸し、四条河原町周辺がさらに発展した。</p>
+          </div>
+          <div class="city-note stayed">
+            <div class="cn-top"><span class="cn-name">広島</span><span class="cn-dist">約1.7 km</span></div>
+            <div class="cn-pair">紙屋町・八丁堀 ⇄ 広島駅（二つの核）</div>
+            <p class="cn-body">大きな戦災を受けながら旧商業地に百貨店が立ち中心を維持。広島市は広島駅周辺と紙屋町・八丁堀を「都心の東西の核」と位置づける。</p>
+          </div>
+          <div class="city-note stayed">
+            <div class="cn-top"><span class="cn-name">熊本</span><span class="cn-dist">約2.2 km</span></div>
+            <div class="cn-pair">下通・上通 ⇄ 熊本駅（駅前以外へ移動）</div>
+            <p class="cn-body">商業地は新町から古町、上通、下通へ移ったが駅前は中心にならず。白川は中心市街地の東側の境（駅と中心部の間にあるとは未確認）。</p>
+          </div>
+          <div class="city-note stayed">
+            <div class="cn-top"><span class="cn-name">新潟</span><span class="cn-dist">約1.8 km</span></div>
+            <div class="cn-pair">古町 ⇄ 新潟駅</div>
+            <p class="cn-body">市は新潟駅・万代・古町をつなぐ都心軸を「ほぼ2キロメートル」と位置づけている。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="factor-grid">
+        <div class="factor">
+          <div class="factor-k">地理①</div>
+          <div class="factor-t">距離の近さ</div>
+          <p>町の中心と駅が近いほど両者が早く結びつく（新谷・堤、1987年）。静岡・姫路は0.5km前後、動かなかった5都市はいずれも1.6km以上。</p>
+        </div>
+        <div class="factor">
+          <div class="factor-k">地理②</div>
+          <div class="factor-t">川・坂などの地形的隔たり</div>
+          <p>駅と既成集落の間に川や丘がある例が多く隔たりを強める（新潟・米沢・宇都宮・岡山など）。金沢も駅約10mと香林坊約23mの標高差がある。</p>
+        </div>
+        <div class="factor">
+          <div class="factor-k">地理以外①</div>
+          <div class="factor-t">戦災と復興の街区再編</div>
+          <p>静岡・姫路は中心部が焼け、復興で駅と旧市街を結ぶ街区や太い道ができた。ただし広島のように戦災を受けても旧商業地が中心を保った例もある。</p>
+        </div>
+        <div class="factor">
+          <div class="factor-k">地理以外②</div>
+          <div class="factor-t">旧商業地の集積と私鉄乗り入れ</div>
+          <p>官公庁地区に近い立地、百貨店の集積、さらに京都の1963年阪急河原町延伸のような交通網が旧商業地の中心性を支えた。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Case studies -->
+    <section class="sec" id="cases">
+      <div class="sec-head"><span class="sec-num">06</span><h2>ケーススタディ：渋谷・仙台・札幌ススキノ</h2></div>
+      <p class="caption">タブで3都市の個別ストーリーを切り替えられます（すべて展開して読むこともできます）。</p>
+      <div class="tab-bar" role="tablist" aria-label="ケーススタディ切替">
+        <button type="button" class="tab-btn on" data-case="sapporo" role="tab" aria-selected="true">札幌・ススキノ</button>
+        <button type="button" class="tab-btn" data-case="shibuya" role="tab" aria-selected="false">渋谷（駅が街を育てた）</button>
+        <button type="button" class="tab-btn" data-case="sendai" role="tab" aria-selected="false">仙台（3万円の引き寄せ）</button>
+        <button type="button" class="tab-btn" data-case="all" role="tab" aria-selected="false">すべて表示</button>
+      </div>
+
+      <!-- Sapporo -->
+      <div class="case-panel on" data-panel="sapporo">
+        <h3>札幌・ススキノ：計画された歓楽街へ後から地下鉄が来た</h3>
+        <p>1871年（明治4年）に開拓使が割り渡した当初の遊郭区画は、現在の<strong>南4〜6条・西3〜4丁目の4ブロック分</strong>（2丁四方）です（新札幌市史で確認）。</p>
+        <div class="fact-grid">
+          <div class="fact-box">
+            <div class="fact-k">立地の理由</div>
+            <div class="fact-v">大通より北を官庁街・南を一般市街地とする区画割の中で、市街最南端かつ官庁街から離れた場所へ集住・隔離</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-k">設置の背景</div>
+            <div class="fact-v">本府建設ラッシュで男性労働者・寄留者が急増（男女比およそ3対2）。創成川沿いの無許可売女屋を集約し風紀取締りと労働者定着を図った</div>
+          </div>
+        </div>
+
+        <h3>ススキノの成立から現代までの歩み</h3>
+        <ol class="timeline">
+          <li><div class="tl-year">1871年（明治4年）7月</div><div class="tl-title">開拓使が市街南寄りに遊郭地を区画し「薄野」と命名</div><div class="tl-desc">鉄道より9年先立って歓楽街の原型が計画的に置かれた。</div></li>
+          <li><div class="tl-year">1880年11月28日</div><div class="tl-title">北海道初の鉄道（手宮〜札幌間）が営業開始</div><div class="tl-desc">JR札幌駅はススキノから離れた官庁エリア北端に開業。</div></li>
+          <li><div class="tl-year">1918年8月12日</div><div class="tl-title">札幌初の路面電車が開業</div><div class="tl-desc">当初の路線に南4条線が含まれていた。</div></li>
+          <li><div class="tl-year">1920年（大正9年）〜1930年（昭和5年）</div><div class="tl-title">遊郭の白石移転と飲食店街化</div><div class="tl-desc">1920年に遊郭が白石へ移転。跡地にカフェ・バーなどが並び、1930年には450軒に達した。</div></li>
+          <li><div class="tl-year">1971年11月16日・12月16日</div><div class="tl-title">地下街ポールタウン＆地下鉄南北線が開業</div><div class="tl-desc">11月16日に地下街ポールタウン・オーロラタウンが開業（開業1カ月で1日約30万人が通行し「冬の通路」に）。12月16日に地下鉄南北線（北24条〜真駒内）が開業し、歓楽街の真ん中に「すすきの駅」が誕生（翌1972年2月に札幌オリンピック冬季大会）。</div></li>
+          <li><div class="tl-year">2011年3月12日</div><div class="tl-title">札幌駅前通地下歩行空間（チカホ）が開通</div><div class="tl-desc">JR札幌駅からススキノまでが地下空間で一気につながった。</div></li>
+          <li><div class="tl-year">2023年11月30日</div><div class="tl-title">COCONO SUSUKINO が開業</div><div class="tl-desc">地下鉄すすきの駅5番出口直結。駅前の再開発が今も続く。</div></li>
+        </ol>
+
+        <div class="qa-grid">
+          <div class="qa-card">
+            <div class="qa-q">Q. 1880年の開業時、JR札幌駅の周りはもともと何があった？</div>
+            <p class="qa-a">繁華街ではなく、開拓使の官庁エリアの北端でした。すぐ南には開拓使本庁の広大な敷地・官舎・果樹などの試験園、北側・西側には偕楽園や札幌官園（農業試験場）と低湿地が広がっていました。大通より北が官庁地・南が商人の町地と計画的に分けられていたため、駅開業当初は旅館や運送店が少し並んだ程度で、道庁の敷地が民間へ払い下げられてから商業地が広がりました。</p>
+          </div>
+          <div class="qa-card">
+            <div class="qa-q">Q. 創成川は暗渠（あんきょ）になっている？</div>
+            <p class="qa-a">いいえ、創成川は今も地上を流れる川（開渠）です。地下化したのは道路のほうで、創成川通の8車線のうち4車線を地下化する「創成トンネル」（延長1,078m、2009年3月24日開通）が整備され、その上に2011年春「創成川公園」（南4条〜北1条、約1.8ha）が生まれました。狸小路と二条市場に挟まれた「狸二条広場」のみ、イベント広場として川の上に延長50mの蓋が架けられています。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shibuya -->
+      <div class="case-panel" data-panel="shibuya">
+        <h3>渋谷：「駅が街を育てた」型の代表</h3>
+        <p>渋谷区勢概要や土木史研究の論文で確認されたとおり、渋谷は既存の繁華街に駅が来たのではなく、農村に置かれた駅へ私鉄・市電が乗り入れてターミナル化し、街が育った典型例です。</p>
+        <div class="fact-grid">
+          <div class="fact-box"><div class="fact-k">1885年当時の周辺</div><div class="fact-v">水田・畑が広がる農村（街道沿いの宮益坂・元広尾にわずかな商家のみ）</div></div>
+          <div class="fact-box"><div class="fact-k">開業時の駅位置</div><div class="fact-v">現在地より約300m南</div></div>
+          <div class="fact-box"><div class="fact-k">初年の1日平均乗降</div><div class="fact-v">約30人（渋谷区の資料）</div></div>
+          <div class="fact-box"><div class="fact-k">発展の契機</div><div class="fact-v">明治末にかけて私鉄・市電が乗り入れてターミナル化</div></div>
+        </div>
+      </div>
+
+      <!-- Sendai -->
+      <div class="case-panel" data-panel="sendai">
+        <h3>仙台：国分町から約1.2km離れた理由は「限界までの引き寄せ」</h3>
+        <p>仙台駅が城下町の中心・国分町から約1.2km離れているのは、もともとさらに遠くへ置かれるはずだった駅を、地元が市街地側へぎりぎり引き寄せた結果です（佐々木秀之、2011年）。</p>
+        <div class="fact-grid">
+          <div class="fact-box"><div class="fact-k">1886年の当初予定地</div><div class="fact-v">現在地より約1.5km東の宮城野原</div></div>
+          <div class="fact-box"><div class="fact-k">地元の誘致・受益者負担</div><div class="fact-v">宮城県令と地元商人が寄付金3万円を集めて運動</div></div>
+          <div class="fact-box"><div class="fact-k">引き込み費用の壁</div><div class="fact-v">線路を曲げて引き込むだけで6〜7万円と見積もられ、国分町までは困難</div></div>
+          <div class="fact-box"><div class="fact-k">開業（1887年12月15日）</div><div class="fact-v">当時の市街地東端だった東六番丁（現在地）が現実的な限界点に</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Boutique street -->
+    <section class="sec" id="boutique">
+      <div class="sec-head"><span class="sec-num">07</span><h2>札幌に五番街のようなブティック通りがない理由</h2></div>
+      <p>ニューヨーク五番街や東京・表参道のように高級ブランドの独立路面店が連なる通りは札幌にはなく、札幌のラグジュアリーブランドは<strong>「百貨店集中型」</strong>です。同じ「寒い碁盤の目」に見えても、雪の量・歩行者動線・商圏サイズが大きく異なります。</p>
+
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>気候指標（1991〜2020年平年値）</th><th>札幌（気象庁）</th><th>ニューヨーク・セントラルパーク（NOAA）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1月平均気温</td><td><strong>-3.2℃</strong>（日最高 -0.4℃）</td><td>約 +0.9℃（日最高 約 +4.2℃）</td></tr>
+            <tr><td>年間降雪量</td><td><strong>479 cm</strong>（NYの6倍以上）</td><td>約 76 cm（29.8インチ）</td></tr>
+            <tr><td>積雪10cm以上の日数</td><td><strong>年 112.9 日</strong>（一年の約3分の1）</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mech-grid">
+        <div class="mech-item">
+          <div class="mech-n">1</div>
+          <div><div class="mech-title">「寒さ」の質が違う（年間降雪量が6倍以上）</div><div class="mech-body">ニューヨークは寒くても雪が溶けて地上を歩けますが、札幌は一年の約3分の1が雪と氷の路面になるため、歩行者は地下街（ポールタウン・チカホ）や駅直結の百貨店へ吸い込まれます。</div></div>
+        </div>
+        <div class="mech-item">
+          <div class="mech-n">2</div>
+          <div><div class="mech-title">独立路面店が並ぶ商圏サイズの違い</div><div class="mech-body">日本で独立路面店のブティック通りが成立するのは東京（銀座・表参道）と大阪（御堂筋）程度で、札幌・福岡・名古屋などの地方中枢都市は百貨店集中型が基本です。</div></div>
+        </div>
+        <div class="mech-item">
+          <div class="mech-n">3</div>
+          <div><div class="mech-title">碁盤の目の「商業の育ち方」が違う</div><div class="mech-body">五番街は大富豪の邸宅街から路面旗艦店へ発展したのに対し、札幌は百貨店・狸小路アーケード・1971年の地下街・2003年のJRタワー（大丸札幌店）と、雨雪を避けられる屋内・駅直結へ商業が集約されてきました。</div></div>
+        </div>
+      </div>
+
+      <h3>札幌のエリア別ブランド集積（2026-12-21確認）</h3>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>エリア</th><th>ブランドの集まり方</th></tr></thead>
+          <tbody>
+            <tr><td>JR札幌駅（大丸札幌店）</td><td>1階・2階にエルメス、シャネル、ルイ・ヴィトン、カルティエ、グッチ、プラダ、ブルガリ、ティファニーが集結</td></tr>
+            <tr><td>大通エリア（南1条通・丸井今井・札幌三越）</td><td>通りとして最も近いのは南1条通（西2〜5丁目付近）。丸井今井札幌本店西館のルイ・ヴィトンが南1条通に面し、札幌三越の特選ブティックや老舗インポートセレクトショップが点在</td></tr>
+            <tr><td>その他エリア</td><td>円山の裏参道（南1条通西20〜27丁目）は個人店・セレクトショップ中心、すすきのは夜の歓楽街、藻岩は住宅・観光エリア</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 08 Unknown -->
+    <section class="sec" id="unknown">
+      <div class="sec-head"><span class="sec-num">08</span><h2>確かめられなかった点（未確認事項）</h2></div>
+      <ul class="unknown-list">
+        <li><span class="mi">未確認</span>新宿・名古屋・大阪・池袋で、駅前が繁華街になった過程を示す一次資料。</li>
+        <li><span class="mi">未確認</span>金沢・新潟・鹿児島・松山で、駅が繁華街から離れた場所に置かれた具体的な理由。</li>
+        <li><span class="mi">未確認</span>広島で、川が広島駅と紙屋町・八丁堀の間をどう横切るか。</li>
+        <li><span class="mi">未確認</span>旧商業地の強さや交通が、旧商業地を支えた度合い。</li>
+      </ul>
+    </section>
+
+    <!-- 09 Sources -->
+    <section class="sec" id="sources">
+      <div class="sec-head"><span class="sec-num">09</span><h2>出典一覧（2026-12-21 JST 確認）</h2></div>
+      <p class="caption">A＝一次資料・自治体・事業者・学術論文の公式資料、B＝報道・専門誌などの二次資料。</p>
+      <div class="source-list">
+        <a class="src-card" href="https://adeac.jp/sapporo-lib/texthtml/d100020/mp000020-100020/ht590370" target="_blank" rel="noopener noreferrer"><span class="src-idx">1</span><span class="src-body"><span>新札幌市史 第2巻 通史2「遊廓地の決定」（札幌市中央図書館）<span class="mark markA">A</span></span><span class="src-host">adeac.jp</span></span></a>
+        <a class="src-card" href="https://adeac.jp/sapporo-lib/texthtml/d100060/mp000060-100060/ht012490" target="_blank" rel="noopener noreferrer"><span class="src-idx">2</span><span class="src-body"><span>新札幌市史 第5巻 通史5下「地下街開業とその影響」（札幌市中央図書館）<span class="mark markA">A</span></span><span class="src-host">adeac.jp</span></span></a>
+        <a class="src-card" href="http://www.susukino-ta.jp/history/index2.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">3</span><span class="src-body"><span>すすきのの歴史（すすきの観光協会）<span class="mark markA">A</span></span><span class="src-host">susukino-ta.jp</span></span></a>
+        <a class="src-card" href="https://www.city.sapporo.jp/st/s110/23576.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">4</span><span class="src-body"><span>地下鉄（高速電車）の概要（札幌市交通局）<span class="mark markA">A</span></span><span class="src-host">city.sapporo.jp</span></span></a>
+        <a class="src-card" href="https://www.city.sapporo.jp/st/s110/23601.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">5</span><span class="src-body"><span>駅間所要時間・距離（札幌市交通局）<span class="mark markA">A</span></span><span class="src-host">city.sapporo.jp</span></span></a>
+        <a class="src-card" href="https://www.city.sapporo.jp/s363/194841.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">6</span><span class="src-body"><span>札幌駅前通地下歩行空間（札幌市）<span class="mark markA">A</span></span><span class="src-host">city.sapporo.jp</span></span></a>
+        <a class="src-card" href="https://www.city.sapporo.jp/s082/12733.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">7</span><span class="src-body"><span>札幌のトンネル（札幌市）<span class="mark markA">A</span></span><span class="src-host">city.sapporo.jp</span></span></a>
+        <a class="src-card" href="https://www.sapporo-park.or.jp/sousei/?page_id=841" target="_blank" rel="noopener noreferrer"><span class="src-idx">8</span><span class="src-body"><span>公園整備のあゆみ（創成川公園）<span class="mark markA">A</span></span><span class="src-host">sapporo-park.or.jp</span></span></a>
+        <a class="src-card" href="https://www.jstage.jst.go.jp/article/journalhs1981/7/0/7_0_113/_article/-char/ja/" target="_blank" rel="noopener noreferrer"><span class="src-idx">9</span><span class="src-body"><span>旧城下町における鉄道の導入とその後の町の変容に関する研究（新谷洋二・堤佳代、1987年）<span class="mark markA">A</span></span><span class="src-host">jstage.jst.go.jp</span></span></a>
+        <a class="src-card" href="https://doshisha.repo.nii.ac.jp/records/13682" target="_blank" rel="noopener noreferrer"><span class="src-idx">10</span><span class="src-body"><span>城下町における商業地と駅の位置関係（木地節郎、同志社大学学術リポジトリ）<span class="mark markA">A</span></span><span class="src-host">doshisha.repo.nii.ac.jp</span></span></a>
+        <a class="src-card" href="https://www.tohoku-gakuin.ac.jp/research/journal/bk2011/pdf/bk2011no09_12.pdf" target="_blank" rel="noopener noreferrer"><span class="src-idx">11</span><span class="src-body"><span>明治期日本鉄道会社仙台停車場の位置決定過程と受益者負担（佐々木秀之、東北学院大学、2011年）<span class="mark markA">A</span></span><span class="src-host">tohoku-gakuin.ac.jp</span></span></a>
+        <a class="src-card" href="https://www.city.himeji.lg.jp/shisei/cmsfiles/contents/0000000/118/seibigaiyou.pdf" target="_blank" rel="noopener noreferrer"><span class="src-idx">12</span><span class="src-body"><span>大手前通り再整備事業 大手前通りの歩み（姫路市、2020年3月）<span class="mark markA">A</span></span><span class="src-host">city.himeji.lg.jp</span></span></a>
+        <a class="src-card" href="https://www4.city.kanazawa.lg.jp/soshikikarasagasu/kohokochoka/gyomuannai/5/5/12/2051.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">13</span><span class="src-body"><span>昭和時代（金沢市）<span class="mark markA">A</span></span><span class="src-host">city.kanazawa.lg.jp</span></span></a>
+        <a class="src-card" href="https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/015/588/160381.pdf" target="_blank" rel="noopener noreferrer"><span class="src-idx">14</span><span class="src-body"><span>都市の現状と課題（広島市）<span class="mark markA">A</span></span><span class="src-host">city.hiroshima.lg.jp</span></span></a>
+        <a class="src-card" href="https://www.city.kumamoto.jp/kiji003806/Bun_17190_2104-2syou(35-44).pdf" target="_blank" rel="noopener noreferrer"><span class="src-idx">15</span><span class="src-body"><span>中心市街地の位置及び区域（熊本市）<span class="mark markA">A</span></span><span class="src-host">city.kumamoto.jp</span></span></a>
+        <a class="src-card" href="https://www.city.niigata.lg.jp/shisei/seisaku/jigyoproject/niigata2km/niigata2km.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">16</span><span class="src-body"><span>新潟都心のまちづくり「にいがた2km」（新潟市）<span class="mark markA">A</span></span><span class="src-host">city.niigata.lg.jp</span></span></a>
+        <a class="src-card" href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?block_no=47412&amp;prec_no=14&amp;view=a4" target="_blank" rel="noopener noreferrer"><span class="src-idx">17</span><span class="src-body"><span>気象庁 札幌の平年値（1991〜2020年）<span class="mark markA">A</span></span><span class="src-host">data.jma.go.jp</span></span></a>
+      </div>
+      <p class="caption">補足出典（2026-12-21 JST確認）：ブティック集積は大丸札幌店・札幌三越・丸井今井・ルイ・ヴィトン・エルメス・シャネル・裏参道商店振興会の各公式情報、ニューヨークの気候は NOAA / National Weather Service「Normals and Extremes Central Park, NY (1991-2020)」、渋谷の経緯は渋谷区勢概要・渋谷区立図書館および土木史研究論文によります。</p>
+    </section>
+  </main>
+</div>
+
+<footer class="pager">
+  <div class="pager-box">
+    <div class="pager-label">SERIES NAVIGATION — 全5テーマ</div>
+    <nav class="pager-links" aria-label="シリーズ一覧">
+      <a class="cur" href="p1797897600001.html"><span class="pn">01</span>日本の都市構造と駅前・繁華街の成り立ち</a>
+      <a href="p1797897600002.html"><span class="pn">02</span>街道・川・鉄道網でみる東京と日本の交通インフラ</a>
+      <a href="p1797897600003.html"><span class="pn">03</span>明治の官設鉄道と九分利付外国公債のファイナンス</a>
+      <a href="p1797897600004.html"><span class="pn">04</span>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</a>
+      <a href="p1797897600005.html"><span class="pn">05</span>ロンドン地下鉄の黎明期と起業家列伝</a>
+    </nav>
+  </div>
+  <p class="foot-note">2026年12月21日 JST 確認済みの資料をもとに再構成。年号は西暦、金額は円・万円・億円表記、未確認事項は明記しています。</p>
+</footer>
+
+<script>
+(function(){
+  const CITIES = [
+    {city:"大宮", type:"駅が街を育てた", group:"station", badge:"b-station", pair:"大宮駅の周辺", dist:"—", desc:"1883年の開業時には駅がなく、誘致で1885年3月16日に開業。車両工場（1894年操業）で働く人が増え、まちがにぎわった。"},
+    {city:"渋谷", type:"駅が街を育てた", group:"station", badge:"b-station", pair:"渋谷駅の周辺", dist:"—", desc:"1885年に渋谷停車場が開業。当時は水田・畑の農村で、駅は現在地より約300m南、初年の1日平均乗降は約30人。私鉄・市電の乗り入れで町が育った。"},
+    {city:"新宿", type:"駅が育った", group:"station", badge:"b-station", pair:"新宿駅の周辺", dist:"—", desc:"1885年に新宿駅開業、1889年に甲武鉄道（現・中央線）が乗り入れ。"},
+    {city:"名古屋", type:"駅が育った", group:"station", badge:"b-station", pair:"名古屋駅の周辺", dist:"—", desc:"1886年に名護屋駅（後の名古屋駅）が開設。当時は現在地より約200m南で「笹島ステンショ」と呼ばれた。"},
+    {city:"横浜", type:"駅が移った", group:"station", badge:"b-station", pair:"横浜駅の周辺", dist:"—", desc:"初代横浜駅は現在の桜木町駅前付近。1915年に高島町へ移転、1928年に現在地へ再移転。"},
+    {city:"仙台", type:"中間", group:"mid", badge:"b-mid", pair:"仙台駅前と国分町", dist:"約1.2km", desc:"当初は東部郊外の宮城野原に予定されたが、県令と地元有力者の運動で市街地寄りの東六番丁（現在地）に変更、1887年12月15日開業。"},
+    {city:"京都", type:"街が先", group:"town", badge:"b-town", pair:"京都駅と四条河原町", dist:"約2.3km", desc:"1877年2月に七条停車場（後の京都駅）が開設。周辺は田畑で用地買収が簡単だった。"},
+    {city:"金沢", type:"街が先", group:"town", badge:"b-town", pair:"金沢駅と香林坊・片町", dist:"約1.6km", desc:"1898年4月1日開業。駅は市街の北西の端に置かれ、駅前に放射状の道路が造られた。"},
+    {city:"広島", type:"街が先", group:"town", badge:"b-town", pair:"広島駅と紙屋町・八丁堀", dist:"約1.7km", desc:"1894年6月、市街中心部を避けて大須賀村に駅が設けられた。"},
+    {city:"福岡", type:"街が先・二極", group:"town", badge:"b-town", pair:"博多駅と天神", dist:"約1.7km", desc:"初代博多駅は1889年12月11日開業、1909年に移転。区画整理で博多駅周辺は「天神と並ぶ都心部」になった。"},
+    {city:"熊本", type:"街が先", group:"town", badge:"b-town", pair:"熊本駅と下通・上通", dist:"約2.2km", desc:"当初は中心に近い新町付近を予定したが、地元の反対で郊外の春日に置かれ、1891年7月1日開業。"},
+    {city:"鹿児島", type:"街が先", group:"town", badge:"b-town", pair:"鹿児島中央駅と天文館", dist:"約1.5km", desc:"1913年10月11日に「武」駅として開設、1927年に西鹿児島、2004年に鹿児島中央へ改称。"},
+    {city:"高知", type:"街が先", group:"town", badge:"b-town", pair:"高知駅とはりまや橋", dist:"約0.9km", desc:"土讃線の日下駅〜高知駅間は1924年11月15日開通。高知駅前からはりまや橋方面への幹線道路で中心市街が十字型になった。"},
+    {city:"松山", type:"街が先・二重", group:"town", badge:"b-town", pair:"JR松山駅と大街道", dist:"約1.9km", desc:"JR松山駅は1927年4月3日開業。中心部は私鉄の松山市駅周辺（1888年開設）。"},
+    {city:"新潟", type:"街が先", group:"town", badge:"b-town", pair:"新潟駅と古町", dist:"約1.8km", desc:"1897年に北越鉄道が沼垂〜一ノ木戸間で開通し、1904年に新潟駅まで延伸。"},
+    {city:"札幌（すすきの）", type:"街が先＋地下鉄", group:"sub", badge:"b-sub", pair:"JR札幌駅とすすきの", dist:"営業キロ1.2km", desc:"1871年に歓楽街が成立し、1880年に鉄道が開業。1971年に地下鉄すすきの駅が歓楽街の中にできた。"}
+  ];
+
+  const tbody = document.getElementById("cityTbody");
+  const cards = document.getElementById("cityCards");
+  const countEl = document.getElementById("cityCount");
+  const searchEl = document.getElementById("citySearch");
+  const controls = document.getElementById("cityControls");
+  let activeGroup = "*";
+  let query = "";
+
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+  function renderCities(){
+    const list = CITIES.filter(c=>{
+      if(activeGroup !== "*" && c.group !== activeGroup) return false;
+      if(query){
+        const hay = (c.city + " " + c.type + " " + c.pair + " " + c.dist + " " + c.desc).toLowerCase();
+        if(!hay.includes(query)) return false;
+      }
+      return true;
+    });
+    countEl.textContent = list.length + " / " + CITIES.length + " 都市";
+    if(!list.length){
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#575c63;padding:20px">該当する都市がありません</td></tr>';
+      cards.innerHTML = '<div class="city-card" style="text-align:center;color:#575c63">該当する都市がありません</div>';
+      return;
+    }
+    tbody.innerHTML = list.map(c =>
+      '<tr>' +
+        '<td><strong>' + esc(c.city) + '</strong></td>' +
+        '<td><span class="badge ' + c.badge + '">' + esc(c.type) + '</span></td>' +
+        '<td>' + esc(c.pair) + '</td>' +
+        '<td style="white-space:nowrap;font-variant-numeric:tabular-nums">' + esc(c.dist) + '</td>' +
+        '<td>' + esc(c.desc) + '</td>' +
+      '</tr>'
+    ).join("");
+    cards.innerHTML = list.map(c =>
+      '<article class="city-card">' +
+        '<div class="city-card-top"><span class="city-name">' + esc(c.city) + '</span><span class="badge ' + c.badge + '">' + esc(c.type) + '</span></div>' +
+        '<div class="city-meta">' + esc(c.pair) + (c.dist !== "—" ? ' ・ ' + esc(c.dist) : '') + '</div>' +
+        '<p class="city-desc">' + esc(c.desc) + '</p>' +
+      '</article>'
+    ).join("");
+  }
+
+  controls.addEventListener("click", function(e){
+    const btn = e.target.closest(".chip");
+    if(!btn) return;
+    controls.querySelectorAll(".chip").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    activeGroup = btn.dataset.group;
+    renderCities();
+  });
+  searchEl.addEventListener("input", function(){
+    query = searchEl.value.trim().toLowerCase();
+    renderCities();
+  });
+  renderCities();
+
+  // Case study tabs
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".case-panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", function(){
+      const target = btn.dataset.case;
+      tabBtns.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      panels.forEach(p => {
+        p.classList.toggle("on", target === "all" || p.dataset.panel === target);
+      });
+    });
+  });
+
+  // Close mobile TOC when clicking a link
+  document.querySelectorAll(".toc-mobile a").forEach(a => {
+    a.addEventListener("click", function(){
+      const d = a.closest("details");
+      if(d) d.open = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
