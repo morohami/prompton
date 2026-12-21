@@ -1085,9 +1085,9 @@
   {
     "id": "p1797897600001",
     "title": "日本の都市構造と駅前・繁華街の成り立ち",
-    "description": "駅前が繁華街になる街・ならない街、旧商業地が駅へ移った街と動かなかった街、渋谷・仙台・札幌ススキノの成り立ちとブティック通り事情を、16都市の検索・比較表と図解で整理した単一HTML5読み物（2026-12-21確認）。",
+    "description": "「街が先か、駅が先か」でみる日本の都市構造。全国16都市の検索・比較表、駅から繁華街までの距離、旧商業地が移った街・動かなかった街、渋谷・仙台・札幌ススキノとブティック通り事情を整理した単一HTML5読み物（2026-12-21確認）。",
     "systemPrompt": "",
-    "userPrompt": "日本の都市構造と駅前・繁華街の成り立ち（全国16都市比較、距離チャート、駅へ移った街・動かなかった街、渋谷・仙台・札幌ススキノ、札幌にブティック通りがない理由、未確認事項、出典一覧）を、スマホ390pxとPCの両方で読みやすい単一HTML5作品として再構成。",
+    "userPrompt": "日本の都市構造と駅前・繁華街の成り立ち（全国16都市比較、距離チャート、駅へ移った街・動かなかった街、渋谷・仙台・札幌ススキノ、札幌にブティック通りがない理由、出典一覧）を、スマホ390pxとPCの両方で読みやすい単一HTML5作品として再構成。",
     "context": "Single-file HTML5 editorial report (inline CSS/JS/SVG, mobile-first 390px+, no external CDN, sandbox-safe without allow-same-origin). Sources verified 2026-12-21 JST.",
     "model": "AI",
     "license": "CC0 — Public domain",
@@ -1108,14 +1108,14 @@
     "usage": [],
     "variables": [],
     "thumb": "thumbs/p1797897600001.jpg",
-    "thumbVer": 1797875421715
+    "thumbVer": 1797876699213
   },
   {
     "id": "p1797897600002",
-    "title": "街道・川・鉄道網でみる東京と日本の交通インフラ",
-    "description": "東京の鉄道路線42線の開業順と建設主体、日本橋の道路元標が指す国道ルート、五街道の宿場間距離と歩行距離、草津追分、国道と鉄道、利根川東遷・荒川西遷を図解と検索表でまとめた単一HTML5読み物（2026-12-21確認）。",
+    "title": "江戸の道と川がつくった東京の骨格",
+    "description": "鉄道以前の地理インフラ（街道・国道・治水）から東京の骨格を読み解く。日本橋の道路元標、五街道の宿場間距離と歩行限界、草津追分、国道1〜3号と鉄道、東京駅への接続、利根川東遷・荒川西遷を図解で整理した単一HTML5読み物（2026-12-21確認）。",
     "systemPrompt": "",
-    "userPrompt": "東京の主要鉄道路線42線の開業年代順・建設主体別エクスプローラー、日本橋道路元標、五街道の宿場間距離と歩行距離、草津追分、国道1〜3号と鉄道、利根川東遷・荒川西遷を、スマホ390pxとPCの両方で読みやすい単一HTML5作品として再構成。",
+    "userPrompt": "江戸の道と川がつくった東京の骨格（日本橋の道路元標、五街道の宿場間距離と歩行限界、草津追分、国道1〜3号と鉄道、東京駅への接続、利根川東遷・荒川西遷、出典一覧）を、スマホ390pxとPCの両方で読みやすい単一HTML5作品として再構成。",
     "context": "Single-file HTML5 editorial report (inline CSS/JS/SVG, mobile-first 390px+, no external CDN, sandbox-safe without allow-same-origin). Sources verified 2026-12-21 JST.",
     "model": "AI",
     "license": "CC0 — Public domain",
@@ -1123,8 +1123,9 @@
       "history",
       "tokyo",
       "japan",
-      "railway",
       "roads",
+      "rivers",
+      "edo",
       "editorial"
     ],
     "tag": "history",
@@ -1137,14 +1138,14 @@
     "usage": [],
     "variables": [],
     "thumb": "thumbs/p1797897600002.jpg",
-    "thumbVer": 1797875424265
+    "thumbVer": 1797876700011
   },
   {
     "id": "p1797897600003",
-    "title": "明治の官設鉄道と九分利付外国公債のファイナンス",
-    "description": "新橋〜横浜間の官設鉄道をなぜ国営で作ったか、兵部省用地と高輪築堤、エドモンド・モレルの貢献、日本初の外債「九分利付外国公債」100万ポンドの条件とレイ解約金7万ポンド、私設鉄道条例までを整理した単一HTML5読み物（2026-12-21確認）。",
+    "title": "明治の鉄道創業と外債ファイナンス",
+    "description": "日本初の鉄道（新橋〜横浜）をどう資金調達し、官と民はどう分かれたか。大隈重信の国営判断、兵部省用地と高輪築堤、モレル、九分利付外国公債（1870年）とレイ解約金7万ポンド、私設鉄道条例までを整理した単一HTML5読み物（2026-12-21確認）。",
     "systemPrompt": "",
-    "userPrompt": "明治の官設鉄道（新橋〜横浜）の国営判断、兵部省用地と高輪築堤、エドモンド・モレルの貢献、九分利付外国公債（1870年）の条件と発行価格98%の仕組み、レイ無断公募と解約金7万ポンドの内訳、私設鉄道条例を単一HTML5作品として再構成。",
+    "userPrompt": "明治の鉄道創業と外債ファイナンス（新橋〜横浜開業、大隈重信の国営判断、兵部省用地と高輪築堤、モレル、九分利付外国公債の条件と発行価格98%、レイ解約金7万ポンド、私設鉄道条例と官民の振り子、出典一覧）を単一HTML5作品として再構成。",
     "context": "Single-file HTML5 editorial report (inline CSS/JS/SVG, mobile-first 390px+, no external CDN, sandbox-safe without allow-same-origin). Sources verified 2026-12-21 JST.",
     "model": "AI",
     "license": "CC0 — Public domain",
@@ -1166,14 +1167,14 @@
     "usage": [],
     "variables": [],
     "thumb": "thumbs/p1797897600003.jpg",
-    "thumbVer": 1797875426799
+    "thumbVer": 1797876700795
   },
   {
     "id": "p1797897600004",
-    "title": "東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在",
-    "description": "早川徳次と五島慶太の銀座線買収戦、5%出資の経営構造、陸上交通事業調整法と営団への有償譲渡・戦後インフレ、大東急解体と五島昇、現在の小田急箱根までを3幕構成と図解で整理した単一HTML5読み物（2026-12-21確認）。",
+    "title": "東京の鉄道網形成と地下鉄・私鉄再編史",
+    "description": "東京の主要鉄道路線42線の開業順と建設主体、銀座線の民間2社対立と五島慶太の5%出資経営、陸上交通事業調整法と営団への有償統合・戦後インフレ、大東急の形成・解体と五島昇までを図解と検索表で整理した単一HTML5読み物（2026-12-21確認）。",
     "systemPrompt": "",
-    "userPrompt": "早川徳次 vs 五島慶太の地下鉄買収戦、東京高速鉄道の5%出資構造、陸上交通事業調整法と営団への有償譲渡・戦後の交通債券（物価指数グラフ付き）、大東急の形成・解体図解と五島昇、箱根登山鉄道（小田急箱根）の現在を単一HTML5作品として再構成。",
+    "userPrompt": "東京の鉄道網形成と地下鉄・私鉄再編史（主要42路線の開業年代順・建設主体別エクスプローラー、銀座線2社対立と五島慶太の5%出資、陸上交通事業調整法と営団統合・戦後インフレ、大東急の形成・解体と五島昇、出典一覧）を単一HTML5作品として再構成。",
     "context": "Single-file HTML5 editorial report (inline CSS/JS/SVG, mobile-first 390px+, no external CDN, sandbox-safe without allow-same-origin). Sources verified 2026-12-21 JST.",
     "model": "AI",
     "license": "CC0 — Public domain",
@@ -1195,14 +1196,14 @@
     "usage": [],
     "variables": [],
     "thumb": "thumbs/p1797897600004.jpg",
-    "thumbVer": 1797875429333
+    "thumbVer": 1797876701593
   },
   {
     "id": "p1797897600005",
     "title": "ロンドン地下鉄の黎明期と起業家列伝",
-    "description": "1863年に蒸気機関車と開削工法で始まった世界初の地下鉄・ロンドン地下鉄の誕生背景、電気式Tubeへの革新、4人（組）の起業家列伝、東京の地下鉄とのつながりを整理した単一HTML5読み物（2026-12-21確認）。",
+    "description": "世界初の地下鉄を生んだ起業家・技術・資本、そして東京への接続。1863年開削工法と蒸気機関車から1890年電気式Tubeへの革新、4人（組）の主要立役者、東京の地下鉄との対照を整理した単一HTML5読み物（2026-12-21確認）。",
     "systemPrompt": "",
-    "userPrompt": "ロンドン地下鉄の黎明期（1846年中心部乗り入れ禁止、1863年開削工法＋蒸気機関車、1890年シールド工法＋電気地下鉄Tube）、4人（組）の主要起業家・立役者、東京の地下鉄との対照を単一HTML5作品として再構成。",
+    "userPrompt": "ロンドン地下鉄の黎明期と起業家列伝（1846年中心部乗り入れ禁止、1863年開削工法＋蒸気機関車、1890年シールド工法＋電気地下鉄Tube、4人・組の主要起業家列伝、東京の地下鉄との対照、出典一覧）を単一HTML5作品として再構成。",
     "context": "Single-file HTML5 editorial report (inline CSS/JS/SVG, mobile-first 390px+, no external CDN, sandbox-safe without allow-same-origin). Sources verified 2026-12-21 JST.",
     "model": "AI",
     "license": "CC0 — Public domain",
@@ -1224,6 +1225,6 @@
     "usage": [],
     "variables": [],
     "thumb": "thumbs/p1797897600005.jpg",
-    "thumbVer": 1797875431864
+    "thumbVer": 1797876702375
   }
 ]
