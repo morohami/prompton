@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</title>
-<meta name="description" content="早川徳次と五島慶太の銀座線買収戦、陸上交通事業調整法と営団への有償譲渡・戦後インフレ、大東急の解体と五島昇、現在の小田急箱根までを3幕構成と図解で整理。">
+<title>東京の鉄道網形成と地下鉄・私鉄再編史</title>
+<meta name="description" content="東京の主要鉄道路線42線の開業順と建設主体、銀座線の民間2社対立と五島慶太の5%出資経営、陸上交通事業調整法と営団への有償統合・戦後インフレ、大東急の形成・解体と五島昇までを体系的に整理。">
 <style>
 :root{
   --bg:#f6f5f2;
@@ -21,6 +21,8 @@
   --crimson-soft:#faeceb;
   --teal:#226152;
   --teal-soft:#eaf4f1;
+  --blue:#245274;
+  --blue-soft:#ebf2f7;
   --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",Georgia,serif;
   --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",-apple-system,BlinkMacSystemFont,sans-serif;
   --radius:14px;
@@ -89,6 +91,43 @@ img,svg{max-width:100%;height:auto}
 .callout.crimson .callout-lead{color:var(--crimson)}
 .callout p{margin:0;font-size:14.5px}
 
+/* Bars for 42-line breakdown */
+.bars{display:grid;gap:9px;margin:12px 0 16px}
+.bar-row{display:grid;grid-template-columns:minmax(150px,220px) 1fr 78px;gap:10px;align-items:center;font-size:13.5px}
+.bar-label{line-height:1.35}
+.bar-track{height:15px;background:#e8e5dc;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#30507a,var(--brand))}
+.bar-row.ref .bar-fill{background:linear-gradient(90deg,#d88240,var(--accent))}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+
+/* Controls & Chips for 42-line explorer */
+.controls{display:grid;gap:9px;margin:0 0 14px;padding:13px 14px;background:var(--surface-alt);border-radius:12px}
+.controls-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search-input{flex:1 1 200px;min-width:0;padding:8px 14px;border:1px solid #cbc5b7;border-radius:999px;font:inherit;font-size:14px;background:#fff}
+.search-input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.count-pill{font-size:12.5px;color:var(--brand-dark);background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.chip-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.chip-lbl{font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-right:4px}
+.chip{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid #cbc5b7;background:#fff;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.b-priv{background:var(--teal-soft);color:var(--teal)}
+.b-eidan{background:var(--blue-soft);color:var(--blue)}
+.b-toei{background:#ece9f6;color:#4a3b7a}
+.b-3rd{background:var(--accent-soft);color:var(--accent)}
+.b-state{background:var(--crimson-soft);color:var(--crimson)}
+.b-unk{background:#efece9;color:#6c625b}
+
+.rail-cards{display:none;gap:9px}
+.rail-card{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff}
+.rail-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.rail-date{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.rail-name{font-weight:700;font-size:14.5px;line-height:1.4;margin-bottom:3px}
+.rail-org{font-size:12px;color:var(--ink-soft);margin-bottom:4px}
+.rail-note{font-size:13px;color:var(--ink-soft);line-height:1.55;margin:0}
+
 /* Ginza line two-halves card */
 .half-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 14px}
 .half-card{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:#faf9f6}
@@ -140,21 +179,25 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
 .timeline li:last-child{padding-bottom:0}
 .timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
 .tl-year{font-size:12.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-.tl-body{font-size:13.5px;line-height:1.6}
+.tl-title{font-weight:700;font-size:14.5px;margin:1px 0 2px}
+.tl-desc,.tl-body{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+.tl-body{color:var(--ink)}
 
-/* Hakone KPIs */
-.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 14px}
-.stat-card{background:#faf9f6;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:12px}
-.stat-k{font-size:11.5px;color:var(--ink-soft);line-height:1.35}
-.stat-v{font-family:var(--serif);font-size:clamp(16px,2.2vw,20px);font-weight:700;color:var(--ink);margin-top:3px;line-height:1.25}
-.stat-n{font-size:11.5px;color:var(--teal);font-weight:600;margin-top:2px}
+/* Compact supplement box for Odakyu Hakone case */
+.case-aside{margin:20px 0 0;padding:16px 18px;background:#faf8f4;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 12px 12px 0}
+.case-aside-kicker{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:4px}
+.case-aside h4{font-family:var(--serif);font-size:16.5px;margin:0 0 8px;color:var(--brand-dark)}
+.case-aside p{font-size:13.5px;line-height:1.68;margin:0 0 10px}
+.case-aside p:last-child{margin-bottom:0}
+.mini-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.mini-stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.mini-stat .mk{font-size:11px;color:var(--ink-soft);line-height:1.3}
+.mini-stat .mv{font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--ink);margin-top:2px;line-height:1.25}
+.mini-stat .mn{font-size:11px;color:var(--teal);font-weight:600;margin-top:1px}
 
 .bullet-list{margin:8px 0 12px;padding-left:20px;font-size:13.5px;display:grid;gap:6px}
-.mi{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--crimson-soft);color:var(--crimson);margin-right:4px;vertical-align:1px}
-.unknown-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.unknown-list li{padding:10px 13px;background:#faf9f6;border:1px solid var(--line);border-radius:9px;font-size:13.5px;line-height:1.6}
 
-.source-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin:10px 0 4px}
+.source-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin:10px 0 10px}
 .src-card{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.45}
 .src-card:hover{border-color:var(--brand);background:#faf9f6}
 .src-idx{width:22px;height:22px;border-radius:50%;background:var(--surface-alt);color:var(--ink-soft);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
@@ -179,7 +222,7 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
   .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-top:16px}
   .toc-aside{display:none}
   .toc-mobile{display:block}
-  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dg-5{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pager-links{grid-template-columns:1fr 1fr}
 }
@@ -189,6 +232,10 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
   .kpi-strip,.half-grid,.dg-3{grid-template-columns:1fr}
   .dg-5{grid-template-columns:1fr 1fr}
   .sec{padding:20px 15px}
+  .bar-row{grid-template-columns:1fr auto;gap:4px 8px}
+  .bar-track{grid-column:1 / -1;order:3;height:13px}
+  .rail-table-wrap{display:none}
+  .rail-cards{display:grid}
   .pager-links{grid-template-columns:1fr}
 }
 </style>
@@ -202,9 +249,9 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
       <summary>全5テーマを切替</summary>
       <div class="series-drop">
         <a href="p1797897600001.html"><span class="num">01</span><span>日本の都市構造と駅前・繁華街の成り立ち</span></a>
-        <a href="p1797897600002.html"><span class="num">02</span><span>街道・川・鉄道網でみる東京と日本の交通インフラ</span></a>
-        <a href="p1797897600003.html"><span class="num">03</span><span>明治の官設鉄道と九分利付外国公債のファイナンス</span></a>
-        <a class="cur" href="p1797897600004.html"><span class="num">04</span><span>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</span></a>
+        <a href="p1797897600002.html"><span class="num">02</span><span>江戸の道と川がつくった東京の骨格</span></a>
+        <a href="p1797897600003.html"><span class="num">03</span><span>明治の鉄道創業と外債ファイナンス</span></a>
+        <a class="cur" href="p1797897600004.html"><span class="num">04</span><span>東京の鉄道網形成と地下鉄・私鉄再編史</span></a>
         <a href="p1797897600005.html"><span class="num">05</span><span>ロンドン地下鉄の黎明期と起業家列伝</span></a>
       </div>
     </details>
@@ -213,10 +260,15 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
 
 <header class="hero">
   <div class="hero-in">
-    <div class="hero-kicker">SUBWAY M&amp;A, DAITOKYU &amp; HAKONE ・ 2026-12-21 確認</div>
-    <h1>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</h1>
-    <p class="hero-lead">早川徳次と五島慶太が火花を散らした銀座線買収戦から、1941年の営団有償譲渡と戦後インフレ、大東急の形成・解体と二代目・五島昇、そして解体トレードで小田急へ移った箱根登山鉄道の最新決算までを一気通貫で追います。</p>
+    <div class="hero-kicker">TOKYO RAIL NETWORK &amp; REORGANIZATION ・ 2026-12-21 確認</div>
+    <h1>東京の鉄道網形成と地下鉄・私鉄再編史</h1>
+    <p class="hero-lead">東京の鉄道路線は誰が作り、どう再編されたか。主要42路線の開業年代と建設主体の全体像から、早川徳次と五島慶太の銀座線買収戦、1941年の営団有償譲渡と戦後インフレ、そして大東急の形成・解体と五島昇の時代までを一気通貫で追います。</p>
     <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="k-label">東京の主要42路線の最多主体</div>
+        <div class="k-val">民間会社 21路線</div>
+        <div class="k-note">営団7・東京都6・三セク5・国2・他1</div>
+      </div>
       <div class="kpi-box">
         <div class="k-label">営団への譲受価額（1941年・B）</div>
         <div class="k-val">1億232万2,000円</div>
@@ -227,11 +279,6 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
         <div class="k-val">約 204分の1</div>
         <div class="k-note">物価指数 1.758（1941）→ 358（1956）</div>
       </div>
-      <div class="kpi-box">
-        <div class="k-label">小田急箱根 純利益（2026年3月期）</div>
-        <div class="k-val">26億4,305万円</div>
-        <div class="k-note">前期比 +58.4%（鉄道単体は非開示）</div>
-      </div>
     </div>
   </div>
 </header>
@@ -241,14 +288,13 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
     <nav class="toc-box">
       <div class="toc-title">CONTENTS</div>
       <ol class="toc-list">
-        <li><a href="#conclusion"><span class="tn">01</span><span>結論：買収戦から現在まで</span></a></li>
-        <li><a href="#ginza"><span class="tn">02</span><span>銀座線2社と五島の5%出資経営</span></a></li>
-        <li><a href="#battle"><span class="tn">03</span><span>早川 vs 五島の買収戦</span></a></li>
-        <li><a href="#eidan"><span class="tn">04</span><span>調整法・営団統合と戦後の交通債券</span></a></li>
-        <li><a href="#daitokyu"><span class="tn">05</span><span>大東急の誕生・解体と五島昇</span></a></li>
-        <li><a href="#hakone"><span class="tn">06</span><span>箱根登山鉄道の現在（小田急箱根）</span></a></li>
-        <li><a href="#unknown"><span class="tn">07</span><span>確かめられなかった点</span></a></li>
-        <li><a href="#sources"><span class="tn">08</span><span>出典一覧</span></a></li>
+        <li><a href="#conclusion"><span class="tn">01</span><span>結論：東京の路線形成と再編</span></a></li>
+        <li><a href="#rail"><span class="tn">02</span><span>東京の鉄道路線42選と作り手</span></a></li>
+        <li><a href="#ginza"><span class="tn">03</span><span>銀座線2社と五島の5%出資経営</span></a></li>
+        <li><a href="#battle"><span class="tn">04</span><span>早川 vs 五島の地下鉄買収戦</span></a></li>
+        <li><a href="#eidan"><span class="tn">05</span><span>調整法・営団統合と戦後の交通債券</span></a></li>
+        <li><a href="#daitokyu"><span class="tn">06</span><span>大東急の誕生・解体と五島昇</span></a></li>
+        <li><a href="#sources"><span class="tn">07</span><span>出典一覧</span></a></li>
       </ol>
     </nav>
   </aside>
@@ -256,32 +302,92 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
   <main class="main">
     <div class="toc-mobile">
       <details>
-        <summary>目次を開く（全8セクション）</summary>
+        <summary>目次を開く（全7セクション）</summary>
         <ol class="toc-list">
-          <li><a href="#conclusion"><span class="tn">01</span><span>結論：買収戦から現在まで</span></a></li>
-          <li><a href="#ginza"><span class="tn">02</span><span>銀座線2社と五島の5%出資経営</span></a></li>
-          <li><a href="#battle"><span class="tn">03</span><span>早川 vs 五島の買収戦</span></a></li>
-          <li><a href="#eidan"><span class="tn">04</span><span>調整法・営団統合と戦後の交通債券</span></a></li>
-          <li><a href="#daitokyu"><span class="tn">05</span><span>大東急の誕生・解体と五島昇</span></a></li>
-          <li><a href="#hakone"><span class="tn">06</span><span>箱根登山鉄道の現在（小田急箱根）</span></a></li>
-          <li><a href="#unknown"><span class="tn">07</span><span>確かめられなかった点</span></a></li>
-          <li><a href="#sources"><span class="tn">08</span><span>出典一覧</span></a></li>
+          <li><a href="#conclusion"><span class="tn">01</span><span>結論：東京の路線形成と再編</span></a></li>
+          <li><a href="#rail"><span class="tn">02</span><span>東京の鉄道路線42選と作り手</span></a></li>
+          <li><a href="#ginza"><span class="tn">03</span><span>銀座線2社と五島の5%出資経営</span></a></li>
+          <li><a href="#battle"><span class="tn">04</span><span>早川 vs 五島の地下鉄買収戦</span></a></li>
+          <li><a href="#eidan"><span class="tn">05</span><span>調整法・営団統合と戦後の交通債券</span></a></li>
+          <li><a href="#daitokyu"><span class="tn">06</span><span>大東急の誕生・解体と五島昇</span></a></li>
+          <li><a href="#sources"><span class="tn">07</span><span>出典一覧</span></a></li>
         </ol>
       </details>
     </div>
 
     <!-- 01 Conclusion -->
     <section class="sec" id="conclusion">
-      <div class="sec-head"><span class="sec-num">01</span><h2>結論：株で勝った五島、営団への有償譲渡、そして大東急解体へ</h2></div>
+      <div class="sec-head"><span class="sec-num">01</span><h2>結論：民間が広げた路線網を、戦時再編と戦後分割が今の形にした</h2></div>
       <div class="callout">
-        <div class="callout-lead">五島は株で過半数を制したが経営権は握れず、路線は営団へ有償譲渡された</div>
-        <p>現在の銀座線は、民間の東京地下鉄道（早川徳次）と東京高速鉄道（五島慶太）が新橋を境に半分ずつ建設した路線です。五島は東京地下鉄道の株の過半数を握りましたが、1940年の鉄道省調停で双方退陣となり、1941年に国策の帝都高速度交通営団（現・東京メトロ）へ有償譲渡されました（無償の接収ではありません）。その後五島は大東急を築きますが、1948年6月1日に解体され、その路線トレードで箱根登山鉄道が小田急へ移りました。</p>
+        <div class="callout-lead">東京の鉄道の主役は民間会社。買収戦と1941年営団統合・1948年大東急解体が現在の路線図を決定づけた</div>
+        <p>東京の鉄道は1872年の官設鉄道から始まりましたが、明治期のJR主要幹線（東北・山手・中央・総武線）も郊外私鉄も、日本初の地下鉄（銀座線）も民間会社が建設しました。銀座線を半分ずつ作った東京地下鉄道（早川徳次）と東京高速鉄道（五島慶太）は激しい買収戦を繰り広げ、1940年の鉄道省調停を経て1941年に帝都高速度交通営団（現・東京メトロ）へ有償譲渡されます。一方、五島が築いた巨大私鉄「大東急」は1948年6月1日に4社＋1百貨店へ分割され、現代の関東私鉄の勢力図が固まりました。</p>
       </div>
     </section>
 
-    <!-- 02 Ginza Line & 5% Stake -->
+    <!-- 02 42-line Tokyo Railway Explorer (moved from Theme 02) -->
+    <section class="sec" id="rail">
+      <div class="sec-head"><span class="sec-num">02</span><h2>東京の鉄道路線：開業年代順と作った主体（42路線）</h2></div>
+      <p>一次資料で確認できた東京の主要42路線を建設・開業主体別に分類すると、<strong>民間会社が21路線</strong>で最多です。戦後に地下鉄網を広げた特殊法人（営団）が7路線、公営（東京都）が6路線、1990年代以降の第三セクターが5路線、国（官設鉄道・国鉄）が2路線、北総線の1路線は区分情報なしです。</p>
+
+      <div class="bars" aria-label="作った主体別の路線数">
+        <div class="bar-row"><div class="bar-label">民間会社</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">21 路線</div></div>
+        <div class="bar-row"><div class="bar-label">特殊法人（営団）</div><div class="bar-track"><div class="bar-fill" style="width:33.3%"></div></div><div class="bar-val">7 路線</div></div>
+        <div class="bar-row"><div class="bar-label">公営（東京都）</div><div class="bar-track"><div class="bar-fill" style="width:28.6%"></div></div><div class="bar-val">6 路線</div></div>
+        <div class="bar-row"><div class="bar-label">第三セクター</div><div class="bar-track"><div class="bar-fill" style="width:23.8%"></div></div><div class="bar-val">5 路線</div></div>
+        <div class="bar-row"><div class="bar-label">国（官設鉄道・国鉄）</div><div class="bar-track"><div class="bar-fill" style="width:9.5%"></div></div><div class="bar-val">2 路線</div></div>
+        <div class="bar-row ref"><div class="bar-label">その他（北総線）</div><div class="bar-track"><div class="bar-fill" style="width:4.8%"></div></div><div class="bar-val">1 路線</div></div>
+      </div>
+
+      <h3>東京の鉄道網が伸びた7つの時代</h3>
+      <ol class="timeline">
+        <li><div class="tl-year">1872年</div><div class="tl-title">国が最初の鉄道を敷設</div><div class="tl-desc">新橋〜横浜間を官設鉄道として建設。後の鉄道省・国鉄の母体になる。</div></li>
+        <li><div class="tl-year">1883〜1894年</div><div class="tl-title">民間会社が主要幹線を建設</div><div class="tl-desc">国だけでは全国整備が進まず民間が参入。日本鉄道（1883年）に続き、私設鉄道条例（1887年）を挟んで第1次・第2次私鉄ブームが起きた。</div></li>
+        <li><div class="tl-year">1899〜1920年代</div><div class="tl-title">参詣路線と郊外私鉄の開業ラッシュ</div><div class="tl-desc">京急（川崎大師参詣）・京成（成田新勝寺）をはじめ、首都圏の郊外私鉄網が一気に整う。</div></li>
+        <li><div class="tl-year">1927年</div><div class="tl-title">民間による日本初の地下鉄開業</div><div class="tl-desc">東京地下鉄道が浅草〜上野間を開業。同年、小田急・西武新宿線・東急大井町線・東横線も開業。</div></li>
+        <li><div class="tl-year">戦後〜1980年代</div><div class="tl-title">営団と東京都が地下鉄網と直通運転を拡大</div><div class="tl-desc">1941年発足の営団が1954年に丸ノ内線を開業。都営地下鉄は1960年開始。営団線は私鉄・国鉄との相互直通運転を広げた。</div></li>
+        <li><div class="tl-year">1964年</div><div class="tl-title">東京オリンピックの年</div><div class="tl-desc">東京モノレール（9月）と国鉄の東海道新幹線（10月）が開業。</div></li>
+        <li><div class="tl-year">1990〜2000年代</div><div class="tl-title">臨海部・多摩・交通不便地域の新線整備</div><div class="tl-desc">ゆりかもめ・りんかい線・多摩都市モノレール・つくばエクスプレスなど自治体出資の第三セクターが増加。</div></li>
+      </ol>
+
+      <h3>42路線 開業年代順エクスプローラー</h3>
+      <div class="controls" id="railControls">
+        <div class="controls-top">
+          <input type="search" class="search-input" id="railSearch" placeholder="路線名・当時の会社名・区間を検索（例：銀座、日本鉄道、直通）" aria-label="路線を検索">
+          <span class="count-pill" id="railCount">42 / 42 路線</span>
+        </div>
+        <div class="chip-row" data-filter="cat">
+          <span class="chip-lbl">主体</span>
+          <button type="button" class="chip on" data-val="*">すべて</button>
+          <button type="button" class="chip" data-val="民間会社">民間</button>
+          <button type="button" class="chip" data-val="特殊法人（営団）">営団</button>
+          <button type="button" class="chip" data-val="公営（東京都）">東京都</button>
+          <button type="button" class="chip" data-val="第三セクター">三セク</button>
+          <button type="button" class="chip" data-val="国（官設鉄道・国鉄）">国</button>
+        </div>
+        <div class="chip-row" data-filter="era">
+          <span class="chip-lbl">時代</span>
+          <button type="button" class="chip on" data-val="*">すべて</button>
+          <button type="button" class="chip" data-val="1872-1911">明治（1872〜1911）</button>
+          <button type="button" class="chip" data-val="1912-1945">大正〜戦前（1912〜1945）</button>
+          <button type="button" class="chip" data-val="1946-1989">戦後〜昭和（1946〜1989）</button>
+          <button type="button" class="chip" data-val="1990-2100">平成以降（1990〜）</button>
+        </div>
+      </div>
+
+      <div class="table-wrap rail-table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>開業</th><th>路線名（現在の通称）</th><th>作った主体</th><th>当時の名称</th><th>経緯・開業区間</th></tr>
+          </thead>
+          <tbody id="railTbody"></tbody>
+        </table>
+      </div>
+      <div class="rail-cards" id="railCards"></div>
+    </section>
+
+    <!-- 03 Ginza Line & 5% Stake -->
     <section class="sec" id="ginza">
-      <div class="sec-head"><span class="sec-num">02</span><h2>銀座線を半分ずつ作った2社と、五島慶太の「5%出資」経営</h2></div>
+      <div class="sec-head"><span class="sec-num">03</span><h2>銀座線を半分ずつ作った2社と、五島慶太の「5%出資」経営</h2></div>
       <div class="half-grid">
         <div class="half-card east">
           <div class="half-tag">東半分：浅草〜新橋（1927〜1934年開業）</div>
@@ -294,7 +400,7 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
           <p>1934年9月設立。もともと大倉組などが東京市から免許を譲り受けて頓挫しかけていた計画を、五島が渋谷・新宿から新橋へ直通させる構想へ書き換えて推進（1936年）。</p>
         </div>
       </div>
-      <p>新橋駅を境に分かれていた2路線は、<strong>1939年9月16日</strong>に浅草〜渋谷間の直通運転を開始（このとき使われなくなった東京高速鉄道側のホームが「幻の新橋駅」）。1941年の営団統合で1つの事業者の路線となりました。<span class="mi">未確認</span>「銀座線」という名称が正式に付いた正確な時期（1953年ごろ）は一次資料で未確認です。</p>
+      <p>新橋駅を境に分かれていた2路線は、<strong>1939年9月16日</strong>に浅草〜渋谷間の直通運転を開始（このとき使われなくなった東京高速鉄道側のホームが「幻の新橋駅」）。1941年の営団統合で1つの事業者の路線となりました。</p>
 
       <h3>東京高速鉄道の資本構造：出資5%で実権を握った「LP／GP」型</h3>
       <p>『東急100年史』によると、東京高速鉄道の総株数60万株のうち五島側（東京横浜電鉄）の出資は<strong>3万株（5%）</strong>に過ぎません。第一生命の矢野恒太が「五島慶太が参加して計画をやり切るなら生命保険業界から出資をまとめる」と条件を付けたのが決定打で、生保と私鉄各社が出資者（LP）、五島が少ない自己出資で実務を仕切る運営者（GP）のような体制でした。</p>
@@ -311,9 +417,9 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
       </div>
     </section>
 
-    <!-- 03 Battle -->
+    <!-- 04 Battle -->
     <section class="sec" id="battle">
-      <div class="sec-head"><span class="sec-num">03</span><h2>早川徳次 vs 五島慶太の地下鉄買収戦（1939〜1940年）</h2></div>
+      <div class="sec-head"><span class="sec-num">04</span><h2>早川徳次 vs 五島慶太の地下鉄買収戦（1939〜1940年）</h2></div>
       <div class="mech-grid">
         <div class="mech-item"><div class="mech-n">1</div><div><div class="mech-title">相互乗り入れ拒絶から全面対立へ</div><div class="mech-body">新橋〜渋谷を開業した東京高速鉄道が相互乗り入れを提案したのに対し、東京地下鉄道が拒絶して激しく対立。</div></div></div>
         <div class="mech-item"><div class="mech-n">2</div><div><div class="mech-title">1939年4月：京浜電気鉄道を先に買収</div><div class="mech-body">五島率いる東京高速鉄道は、まず早川側と組んでいた京浜電気鉄道の株を買い集めて経営陣を送り込んだ。</div></div></div>
@@ -323,9 +429,9 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
       </div>
     </section>
 
-    <!-- 04 Law, Eidan & Post-war Inflation -->
+    <!-- 05 Law, Eidan & Post-war Inflation -->
     <section class="sec" id="eidan">
-      <div class="sec-head"><span class="sec-num">04</span><h2>陸上交通事業調整法・営団への有償統合と戦後の交通債券</h2></div>
+      <div class="sec-head"><span class="sec-num">05</span><h2>陸上交通事業調整法・営団への有償統合と戦後の交通債券</h2></div>
 
       <h3>背景の法制度：陸上交通事業調整法（1938年4月2日公布・8月1日施行）</h3>
       <p>昭和13年法律第71号。国家総動員法と同じ年ですが、本来は1920年代後半〜昭和恐慌期の私鉄・市電・零細バス乱立による過当競争と二重投資を防ぐ平時の産業合理化から生まれた法律（「統制」ではなく「調整」を選択）で、改正を経て<strong>現在も現行法として存続</strong>しています。主務大臣が調整区域と方法（合併勧告、事業譲渡・共同経営・直通運転などの命令〔第2条〕、裁定〔第3条〕、役員解任・免許取消し〔第12条〕）を定めました。</p>
@@ -366,7 +472,6 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
       <div class="chart-box">
         <div class="chart-title">日本銀行 戦前基準物価指数の推移（1934〜1936年平均＝1）</div>
         <svg class="chart-svg" viewBox="0 0 600 260" role="img" aria-label="1941年1.758、1946年16.27、1951年342.5、1956年358の物価指数折れ線グラフ">
-          <!-- Grid -->
           <line x1="64" x2="560" y1="215" y2="215" stroke="#e4dfd5"/>
           <text x="54" y="219" text-anchor="end" font-size="12" fill="#565c66">0</text>
           <line x1="64" x2="560" y1="168" y2="168" stroke="#e4dfd5"/>
@@ -377,10 +482,8 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
           <text x="54" y="78" text-anchor="end" font-size="12" fill="#565c66">300</text>
           <line x1="64" x2="560" y1="27" y2="27" stroke="#e4dfd5"/>
           <text x="54" y="31" text-anchor="end" font-size="12" fill="#565c66">400</text>
-          <!-- Area & Line -->
           <path d="M84,214.2 L236,207.4 L388,54.0 L540,46.7 L540,215 L84,215 Z" fill="#faeceb" opacity="0.7"/>
           <path d="M84,214.2 L236,207.4 L388,54.0 L540,46.7" fill="none" stroke="#a12f2a" stroke-width="3.2"/>
-          <!-- Points -->
           <circle cx="84" cy="214.2" r="5.5" fill="#fff" stroke="#a12f2a" stroke-width="3"/>
           <text x="84" y="201" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b1e23">1.758</text>
           <text x="84" y="240" text-anchor="middle" font-size="12" fill="#565c66">1941年</text>
@@ -398,12 +501,12 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
           <text x="540" y="240" text-anchor="middle" font-size="12" fill="#565c66">1956年</text>
         </svg>
       </div>
-      <p>もっとも、五島は地下鉄単体のディールこそ無念に終わったものの、トータルでは大損して終わらず、買収戦で手元に残った京浜電気鉄道を足がかりに「大東急」を築き、戦後の公職追放からも復活します。</p>
+      <p>もっとも、五島は地下鉄単体のディールこそ無念に終わったものの、買収戦で手元に残った京浜電気鉄道を足がかりに「大東急」を築き、戦後の公職追放からも復活します。</p>
     </section>
 
-    <!-- 05 Daitokyu & Noboru Goto -->
+    <!-- 06 Daitokyu, Noboru Goto & Odakyu Hakone supplement -->
     <section class="sec" id="daitokyu">
-      <div class="sec-head"><span class="sec-num">05</span><h2>大東急の誕生と解体（1948年）、そして二代目・五島昇</h2></div>
+      <div class="sec-head"><span class="sec-num">06</span><h2>大東急の誕生と解体（1948年）、そして二代目・五島昇</h2></div>
 
       <div class="dgm">
         <div class="dgm-title">大東急の形成（1942〜1944年）と解体・路線トレード（1948年6月1日）</div>
@@ -441,72 +544,51 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
         <li>父の構想だった多摩田園都市・田園都市線を完成させつつ、国内リゾート（宮古島など）、航空（東亜国内航空→日本エアシステム）、ハワイ・北米・アジアの「環太平洋構想」（後のパン パシフィック ホテルズ）、ケーブルテレビやクレジットカードへ拡大し、<strong>東急グループを334社</strong>へ成長させた。</li>
         <li>父と同じく<strong>「株を持たないカリスマ」</strong>で昇自身の持株比率は1%前後。『東急100年史』は「資本関係以上に、五島昇のカリスマ性で結束していた」と評する。死去直後のバブル崩壊で持株比率の低さがアキレス腱となり、グループは再編期へ入った。</li>
       </ul>
+
+      <aside class="case-aside" aria-label="小田急グループの現在の一例">
+        <div class="case-aside-kicker">補足ケース ・ 大東急解体トレードで移管された路線の現在</div>
+        <h4>株式会社小田急箱根（旧・箱根登山鉄道）</h4>
+        <p>1948年の解体トレードで東急系から小田急へ移った箱根登山鉄道は、2024年4月1日に箱根観光船（海賊船）・箱根施設開発・小田急箱根ホールディングスと合併し、小田急電鉄100%子会社の<strong>「株式会社小田急箱根」</strong>（資本金1億円、路線愛称は「箱根登山電車」）となっています。</p>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="mk">当期純利益（2026年3月期）</div><div class="mv">26億4,305万円</div><div class="mn">前期比 +58.4%</div></div>
+          <div class="mini-stat"><div class="mk">利益剰余金</div><div class="mv">83億3,751万円</div><div class="mn">第22期決算公告</div></div>
+          <div class="mini-stat"><div class="mk">総資産</div><div class="mv">313億7,822万円</div><div class="mn">第22期決算公告</div></div>
+          <div class="mini-stat"><div class="mk">箱根登山バス 純利益</div><div class="mv">5億3,753万円</div><div class="mn">前期比 +34.7%</div></div>
+        </div>
+        <p>※第22期決算公告（2026年6月30日掲載）はケーブルカー・ロープウェイ・海賊船・不動産などとの合算値（鉄道単体は非開示）。高低差527m・日本最急勾配（80‰）の山岳地帯かつ国立公園内という制約から新線・延伸の公式計画はなく、2028年度の新型車両4000形（14年ぶり）導入や小田原〜箱根湯本間のワンマン化など、既存路線の価値向上と効率化に注力しています。</p>
+      </aside>
     </section>
 
-    <!-- 06 Hakone Tozan Railway Today -->
-    <section class="sec" id="hakone">
-      <div class="sec-head"><span class="sec-num">06</span><h2>箱根登山鉄道の現在（株式会社小田急箱根）</h2></div>
-      <p>大東急解体で小田急へ移った箱根登山鉄道は、現在、小田急電鉄の100%子会社<strong>「株式会社小田急箱根」</strong>が運営しています（2024年4月1日に箱根観光船〔海賊船〕・箱根施設開発・小田急箱根ホールディングスと合併して社名変更、資本金1億円。路線愛称は「箱根登山電車」のまま）。</p>
-
-      <div class="stat-grid">
-        <div class="stat-card"><div class="stat-k">当期純利益（2026年3月期）</div><div class="stat-v">26億4,305万円</div><div class="stat-n">前期比 +58.4%</div></div>
-        <div class="stat-card"><div class="stat-k">利益剰余金</div><div class="stat-v">83億3,751万円</div><div class="stat-n">第22期決算公告</div></div>
-        <div class="stat-card"><div class="stat-k">総資産</div><div class="stat-v">313億7,822万円</div><div class="stat-n">第22期決算公告</div></div>
-        <div class="stat-card"><div class="stat-k">箱根登山バス 純利益</div><div class="stat-v">5億3,753万円</div><div class="stat-n">前期比 +34.7%</div></div>
-      </div>
-      <p class="caption">※株式会社小田急箱根 第22期決算公告（2026年6月30日掲載）。ケーブルカー・ロープウェイ・海賊船・不動産などを含む合算値であり、<span class="mi">未確認</span>鉄道部門単体の利益は非開示です。</p>
-
-      <div class="table-wrap">
-        <table class="tbl">
-          <thead><tr><th>論点</th><th>確認できた現状</th></tr></thead>
-          <tbody>
-            <tr><td><strong>新線敷設・延伸の可能性</strong></td><td>極めて低い。小田急電鉄・小田急箱根・自治体いずれからも公式計画は出ていない。高低差527m・日本最急勾配（80‰）の山岳地帯かつ国立公園内のため、環境規制と建設費の面で現実的ではない。</td></tr>
-            <tr><td><strong>現在の投資方針</strong></td><td>既存路線の体験価値向上と運行効率化に注力（<strong>2028年度に14年ぶりの新型車両4000形</strong>を導入予定、小田原〜箱根湯本間のワンマン化など）。</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 07 Unknown -->
-    <section class="sec" id="unknown">
-      <div class="sec-head"><span class="sec-num">07</span><h2>確かめられなかった点（未確認事項）</h2></div>
-      <ul class="unknown-list">
-        <li><span class="mi">未確認</span>「銀座線」という名称が正式に付いた正確な時期（1953年ごろ）の一次資料。</li>
-        <li><span class="mi">未確認</span>1939年の東京地下鉄道株買い占めで、どの会社名義・いくらの資金を用いたか（当日確認の社史に明記なし）。</li>
-        <li><span class="mi">未確認</span>1941年交付の交通債券が実際にいつ額面どおり償還されたかの一次資料（支払いを打ち切った記録は見つかっていない）。</li>
-        <li><span class="mi">未確認</span>営団統合をめぐる五島慶太個人の具体的な損得金額。</li>
-        <li><span class="mi">未確認</span>株式会社小田急箱根の鉄道部門単体の利益（決算公告は他事業との合算で非開示）。</li>
-      </ul>
-    </section>
-
-    <!-- 08 Sources -->
+    <!-- 07 Sources -->
     <section class="sec" id="sources">
-      <div class="sec-head"><span class="sec-num">08</span><h2>出典一覧（2026-12-21 JST 確認）</h2></div>
+      <div class="sec-head"><span class="sec-num">07</span><h2>出典一覧（2026-12-21 JST 確認）</h2></div>
       <p class="caption">A＝一次資料・法令・公的機関・社史・官報決算公告、B＝二次資料。</p>
       <div class="source-list">
-        <a class="src-card" href="https://jahis.law.nagoya-u.ac.jp/lawdb/l/316a0051" target="_blank" rel="noopener noreferrer"><span class="src-idx">1</span><span class="src-body"><span>帝都高速度交通営団法（名古屋大学 法令データベース）<span class="mark markA">A</span></span><span class="src-host">jahis.law.nagoya-u.ac.jp</span></span></a>
+        <a class="src-card" href="https://www.mlit.go.jp/common/000227427.pdf" target="_blank" rel="noopener noreferrer"><span class="src-idx">1</span><span class="src-body"><span>国土交通省「鉄道主要年表」<span class="mark markA">A</span></span><span class="src-host">mlit.go.jp</span></span></a>
         <a class="src-card" href="https://www.tokyometro.jp/corporate/profile/history/index.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">2</span><span class="src-body"><span>沿革（東京メトロ）<span class="mark markA">A</span></span><span class="src-host">tokyometro.jp</span></span></a>
-        <a class="src-card" href="https://www.ndl.go.jp/jikihitsu/part2/s6_1" target="_blank" rel="noopener noreferrer"><span class="src-idx">3</span><span class="src-body"><span>第2部 第6章 実業家・早川徳次／五島慶太（国立国会図書館）<span class="mark markA">A</span></span><span class="src-host">ndl.go.jp</span></span></a>
-        <a class="src-card" href="https://www.tokyometro.jp/news/2009/2009-08.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">4</span><span class="src-body"><span>日本初の地下鉄「銀座線」が『近代化産業遺産』に認定！（東京メトロ、2009-02-09）<span class="mark markA">A</span></span><span class="src-host">tokyometro.jp</span></span></a>
-        <a class="src-card" href="https://metroarchive.jp/content/chronicle/01/" target="_blank" rel="noopener noreferrer"><span class="src-idx">5</span><span class="src-body"><span>「地下鉄の父」早川徳次の功績（メトロアーカイブアルバム）<span class="mark markA">A</span></span><span class="src-host">metroarchive.jp</span></span></a>
-        <a class="src-card" href="http://www.museum.pref.yamanashi.jp/3rd_jinbutsu/jinbutsu21_hayakawa_noritsugu.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">6</span><span class="src-body"><span>紹介人物・早川徳次（山梨県立博物館）<span class="mark markA">A</span></span><span class="src-host">museum.pref.yamanashi.jp</span></span></a>
-        <a class="src-card" href="https://www.chichi.co.jp/info/chichi/pickup_article/2022/05_tamagawa_nobuko/" target="_blank" rel="noopener noreferrer"><span class="src-idx">7</span><span class="src-body"><span>地下鉄の父・早川徳次の挑戦者魂に学ぶ（致知出版社）<span class="mark markB">B</span></span><span class="src-host">chichi.co.jp</span></span></a>
-        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter01_3_2/" target="_blank" rel="noopener noreferrer"><span class="src-idx">8</span><span class="src-body"><span>東急100年史 第1章 第3節 第2項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
-        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter01_4_1/" target="_blank" rel="noopener noreferrer"><span class="src-idx">9</span><span class="src-body"><span>東急100年史 第1章 第4節 第1項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
-        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter02_1_1/" target="_blank" rel="noopener noreferrer"><span class="src-idx">10</span><span class="src-body"><span>東急100年史 第2章 第1節 第1項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
-        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter02_1_2/" target="_blank" rel="noopener noreferrer"><span class="src-idx">11</span><span class="src-body"><span>東急100年史 第2章 第1節 第2項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
-        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter05_1_2/" target="_blank" rel="noopener noreferrer"><span class="src-idx">12</span><span class="src-body"><span>東急100年史 第5章 第1節 第2項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
-        <a class="src-card" href="https://the-shashi.com/tse/9023/decisions/kosoku-mediation-1940/" target="_blank" rel="noopener noreferrer"><span class="src-idx">13</span><span class="src-body"><span>東京高速鉄道との調停案の受諾（the-shashi.com）<span class="mark markB">B</span></span><span class="src-host">the-shashi.com</span></span></a>
-        <a class="src-card" href="https://the-shashi.com/tse/9023/decisions/eidan-formation-1941/" target="_blank" rel="noopener noreferrer"><span class="src-idx">14</span><span class="src-body"><span>帝都高速度交通営団の設立（the-shashi.com）<span class="mark markB">B</span></span><span class="src-host">the-shashi.com</span></span></a>
-        <a class="src-card" href="https://jahis.law.nagoya-u.ac.jp/lawdb/l/321a0024" target="_blank" rel="noopener noreferrer"><span class="src-idx">15</span><span class="src-body"><span>法人に対する政府の財政援助の制限に関する法律（名古屋大学）<span class="mark markA">A</span></span><span class="src-host">jahis.law.nagoya-u.ac.jp</span></span></a>
-        <a class="src-card" href="https://jahis.law.nagoya-u.ac.jp/lawdb/l/321a0038" target="_blank" rel="noopener noreferrer"><span class="src-idx">16</span><span class="src-body"><span>戦時補償特別措置法（名古屋大学）<span class="mark markA">A</span></span><span class="src-host">jahis.law.nagoya-u.ac.jp</span></span></a>
-        <a class="src-card" href="https://kokkai.ndl.go.jp/txt/100503830X01119490425/14" target="_blank" rel="noopener noreferrer"><span class="src-idx">17</span><span class="src-body"><span>第5回国会 衆議院運輸委員会（1949-04-25）<span class="mark markA">A</span></span><span class="src-host">kokkai.ndl.go.jp</span></span></a>
-        <a class="src-card" href="https://www.boj.or.jp/statistics/pi/cgpi_2005/long/g05_bb01.csv" target="_blank" rel="noopener noreferrer"><span class="src-idx">18</span><span class="src-body"><span>暦年指数 戦前基準指数（日本銀行）<span class="mark markA">A</span></span><span class="src-host">boj.or.jp</span></span></a>
-        <a class="src-card" href="https://jahis.law.nagoya-u.ac.jp/lawdb/l/313a0071" target="_blank" rel="noopener noreferrer"><span class="src-idx">19</span><span class="src-body"><span>陸上交通事業調整法（名古屋大学 法令データベース）<span class="mark markA">A</span></span><span class="src-host">jahis.law.nagoya-u.ac.jp</span></span></a>
-        <a class="src-card" href="https://www.jacar.go.jp/exhibition/glossary/term1/0090-0010-0070-0080-0010.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">20</span><span class="src-body"><span>陸上交通事業調整法（アジア歴史資料センター）<span class="mark markA">A</span></span><span class="src-host">jacar.go.jp</span></span></a>
-        <a class="src-card" href="https://www.odakyu-hakone.jp/company/" target="_blank" rel="noopener noreferrer"><span class="src-idx">21</span><span class="src-body"><span>会社案内（株式会社小田急箱根）<span class="mark markA">A</span></span><span class="src-host">odakyu-hakone.jp</span></span></a>
-        <a class="src-card" href="https://catr.jp/companies/998b0/20362/settlements/c4838/469637" target="_blank" rel="noopener noreferrer"><span class="src-idx">22</span><span class="src-body"><span>株式会社小田急箱根 第22期決算公告（官報決算データベース、2026年6月30日掲載）<span class="mark markA">A</span></span><span class="src-host">catr.jp</span></span></a>
+        <a class="src-card" href="https://jahis.law.nagoya-u.ac.jp/lawdb/l/316a0051" target="_blank" rel="noopener noreferrer"><span class="src-idx">3</span><span class="src-body"><span>帝都高速度交通営団法（名古屋大学 法令データベース）<span class="mark markA">A</span></span><span class="src-host">jahis.law.nagoya-u.ac.jp</span></span></a>
+        <a class="src-card" href="https://www.ndl.go.jp/jikihitsu/part2/s6_1" target="_blank" rel="noopener noreferrer"><span class="src-idx">4</span><span class="src-body"><span>第2部 第6章 実業家・早川徳次／五島慶太（国立国会図書館）<span class="mark markA">A</span></span><span class="src-host">ndl.go.jp</span></span></a>
+        <a class="src-card" href="https://www.tokyometro.jp/news/2009/2009-08.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">5</span><span class="src-body"><span>日本初の地下鉄「銀座線」が『近代化産業遺産』に認定！（東京メトロ、2009-02-09）<span class="mark markA">A</span></span><span class="src-host">tokyometro.jp</span></span></a>
+        <a class="src-card" href="https://metroarchive.jp/content/chronicle/01/" target="_blank" rel="noopener noreferrer"><span class="src-idx">6</span><span class="src-body"><span>「地下鉄の父」早川徳次の功績（メトロアーカイブアルバム）<span class="mark markA">A</span></span><span class="src-host">metroarchive.jp</span></span></a>
+        <a class="src-card" href="http://www.museum.pref.yamanashi.jp/3rd_jinbutsu/jinbutsu21_hayakawa_noritsugu.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">7</span><span class="src-body"><span>紹介人物・早川徳次（山梨県立博物館）<span class="mark markA">A</span></span><span class="src-host">museum.pref.yamanashi.jp</span></span></a>
+        <a class="src-card" href="https://www.chichi.co.jp/info/chichi/pickup_article/2022/05_tamagawa_nobuko/" target="_blank" rel="noopener noreferrer"><span class="src-idx">8</span><span class="src-body"><span>地下鉄の父・早川徳次の挑戦者魂に学ぶ（致知出版社）<span class="mark markB">B</span></span><span class="src-host">chichi.co.jp</span></span></a>
+        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter01_3_2/" target="_blank" rel="noopener noreferrer"><span class="src-idx">9</span><span class="src-body"><span>東急100年史 第1章 第3節 第2項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
+        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter01_4_1/" target="_blank" rel="noopener noreferrer"><span class="src-idx">10</span><span class="src-body"><span>東急100年史 第1章 第4節 第1項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
+        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter02_1_1/" target="_blank" rel="noopener noreferrer"><span class="src-idx">11</span><span class="src-body"><span>東急100年史 第2章 第1節 第1項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
+        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter02_1_2/" target="_blank" rel="noopener noreferrer"><span class="src-idx">12</span><span class="src-body"><span>東急100年史 第2章 第1節 第2項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
+        <a class="src-card" href="https://www.tokyu.co.jp/history/chapter05_1_2/" target="_blank" rel="noopener noreferrer"><span class="src-idx">13</span><span class="src-body"><span>東急100年史 第5章 第1節 第2項<span class="mark markA">A</span></span><span class="src-host">tokyu.co.jp</span></span></a>
+        <a class="src-card" href="https://the-shashi.com/tse/9023/decisions/kosoku-mediation-1940/" target="_blank" rel="noopener noreferrer"><span class="src-idx">14</span><span class="src-body"><span>東京高速鉄道との調停案の受諾（the-shashi.com）<span class="mark markB">B</span></span><span class="src-host">the-shashi.com</span></span></a>
+        <a class="src-card" href="https://the-shashi.com/tse/9023/decisions/eidan-formation-1941/" target="_blank" rel="noopener noreferrer"><span class="src-idx">15</span><span class="src-body"><span>帝都高速度交通営団の設立（the-shashi.com）<span class="mark markB">B</span></span><span class="src-host">the-shashi.com</span></span></a>
+        <a class="src-card" href="https://jahis.law.nagoya-u.ac.jp/lawdb/l/321a0024" target="_blank" rel="noopener noreferrer"><span class="src-idx">16</span><span class="src-body"><span>法人に対する政府の財政援助の制限に関する法律（名古屋大学）<span class="mark markA">A</span></span><span class="src-host">jahis.law.nagoya-u.ac.jp</span></span></a>
+        <a class="src-card" href="https://jahis.law.nagoya-u.ac.jp/lawdb/l/321a0038" target="_blank" rel="noopener noreferrer"><span class="src-idx">17</span><span class="src-body"><span>戦時補償特別措置法（名古屋大学）<span class="mark markA">A</span></span><span class="src-host">jahis.law.nagoya-u.ac.jp</span></span></a>
+        <a class="src-card" href="https://kokkai.ndl.go.jp/txt/100503830X01119490425/14" target="_blank" rel="noopener noreferrer"><span class="src-idx">18</span><span class="src-body"><span>第5回国会 衆議院運輸委員会（1949-04-25）<span class="mark markA">A</span></span><span class="src-host">kokkai.ndl.go.jp</span></span></a>
+        <a class="src-card" href="https://www.boj.or.jp/statistics/pi/cgpi_2005/long/g05_bb01.csv" target="_blank" rel="noopener noreferrer"><span class="src-idx">19</span><span class="src-body"><span>暦年指数 戦前基準指数（日本銀行）<span class="mark markA">A</span></span><span class="src-host">boj.or.jp</span></span></a>
+        <a class="src-card" href="https://jahis.law.nagoya-u.ac.jp/lawdb/l/313a0071" target="_blank" rel="noopener noreferrer"><span class="src-idx">20</span><span class="src-body"><span>陸上交通事業調整法（名古屋大学 法令データベース）<span class="mark markA">A</span></span><span class="src-host">jahis.law.nagoya-u.ac.jp</span></span></a>
+        <a class="src-card" href="https://www.jacar.go.jp/exhibition/glossary/term1/0090-0010-0070-0080-0010.html" target="_blank" rel="noopener noreferrer"><span class="src-idx">21</span><span class="src-body"><span>陸上交通事業調整法（アジア歴史資料センター）<span class="mark markA">A</span></span><span class="src-host">jacar.go.jp</span></span></a>
+        <a class="src-card" href="https://www.odakyu-hakone.jp/company/" target="_blank" rel="noopener noreferrer"><span class="src-idx">22</span><span class="src-body"><span>会社案内（株式会社小田急箱根）<span class="mark markA">A</span></span><span class="src-host">odakyu-hakone.jp</span></span></a>
+        <a class="src-card" href="https://catr.jp/companies/998b0/20362/settlements/c4838/469637" target="_blank" rel="noopener noreferrer"><span class="src-idx">23</span><span class="src-body"><span>株式会社小田急箱根 第22期決算公告（官報決算データベース、2026年6月30日掲載）<span class="mark markA">A</span></span><span class="src-host">catr.jp</span></span></a>
       </div>
+      <p class="caption">※東京の鉄道路線42線の一覧・経緯は、各鉄道事業者および公的機関の公式資料（2026-12-21 JST確認、確からしさA）に基づきます。</p>
     </section>
   </main>
 </div>
@@ -516,17 +598,134 @@ table.tbl tbody tr:nth-child(even){background:#fbfaf7}
     <div class="pager-label">SERIES NAVIGATION — 全5テーマ</div>
     <nav class="pager-links" aria-label="シリーズ一覧">
       <a href="p1797897600001.html"><span class="pn">01</span>日本の都市構造と駅前・繁華街の成り立ち</a>
-      <a href="p1797897600002.html"><span class="pn">02</span>街道・川・鉄道網でみる東京と日本の交通インフラ</a>
-      <a href="p1797897600003.html"><span class="pn">03</span>明治の官設鉄道と九分利付外国公債のファイナンス</a>
-      <a class="cur" href="p1797897600004.html"><span class="pn">04</span>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</a>
+      <a href="p1797897600002.html"><span class="pn">02</span>江戸の道と川がつくった東京の骨格</a>
+      <a href="p1797897600003.html"><span class="pn">03</span>明治の鉄道創業と外債ファイナンス</a>
+      <a class="cur" href="p1797897600004.html"><span class="pn">04</span>東京の鉄道網形成と地下鉄・私鉄再編史</a>
       <a href="p1797897600005.html"><span class="pn">05</span>ロンドン地下鉄の黎明期と起業家列伝</a>
     </nav>
   </div>
-  <p class="foot-note">2026年12月21日 JST 確認済みの資料をもとに再構成。年号は西暦、金額は円・万円・億円表記、未確認事項は明記しています。</p>
+  <p class="foot-note">2026年12月21日 JST 確認済みの資料をもとに再構成。年号は西暦、金額は円・万円・億円表記です。</p>
 </footer>
 
 <script>
 (function(){
+  const RAIL = [
+    ["1872/10/14",1872,"東海道本線（新橋〜横浜）","国（官設鉄道・国鉄）","官設鉄道","日本初の鉄道。のちの鉄道省・国鉄につながる母体"],
+    ["1883/7/28",1883,"東北本線など（上野〜熊谷）","民間会社","日本鉄道","蒸気鉄道として最初の私鉄。1906年に国有化"],
+    ["1885/3/1",1885,"山手線（日本鉄道品川線 品川〜赤羽）","民間会社","日本鉄道","東海道と東北方面を短絡する目的で敷設。1906年に国有化"],
+    ["1889",1889,"中央本線（甲武鉄道 新宿〜立川）","民間会社","甲武鉄道","第1次私鉄ブーム（1885〜1890年）の時期。1906年に国有化"],
+    ["1894/12",1894,"総武本線（総武鉄道 本所〔現・錦糸町〕〜市川）","民間会社","総武鉄道","千葉県内の鉄道敷設運動から生まれた。1907/9に国有鉄道へ編入"],
+    ["1899/1/21",1899,"京急本線（大師電気鉄道 六郷橋〜大師）","民間会社","大師電気鉄道","川崎大師への参詣路線。都内（品川）へは1904/5に乗り入れ"],
+    ["1899/8/27",1899,"東武伊勢崎線（北千住〜久喜）","民間会社","東武鉄道","第2次私鉄ブーム（1895〜1900年）の時期"],
+    ["1903/8/22",1903,"東京の市内電車（東京電車鉄道 新橋〜品川）","民間会社","東京電車鉄道","東京最初の市内電車。1911年に東京市が買収し市営化（都電の始まり）"],
+    ["1912/11/3",1912,"京成本線（押上〜市川〔現・江戸川〕）","民間会社","京成電気軌道","東京と成田の新勝寺を結ぶ鉄道として延伸"],
+    ["1913/4/15",1913,"京王線（笹塚〜調布）","民間会社","京王電気軌道","1915/5/31に新宿〜調布間が全通"],
+    ["1914/5/1",1914,"東武東上線（池袋〜田面沢）","民間会社","東上鉄道","1920年に東武鉄道と合併"],
+    ["1915/4/15",1915,"西武池袋線（武蔵野鉄道 池袋〜飯能）","民間会社","武蔵野鉄道","—"],
+    ["1923/3/11",1923,"東急目黒線・東急多摩川線（目黒蒲田電鉄 目黒〜丸子）","民間会社","目黒蒲田電鉄","—"],
+    ["1925/1/18",1925,"東急世田谷線（玉川電気鉄道 三軒茶屋〜世田谷）","民間会社","玉川電気鉄道","1969/5に玉川線の一部廃止後、残った区間が世田谷線に"],
+    ["1927/4/1",1927,"小田急小田原線（新宿〜小田原）","民間会社","小田原急行鉄道","—"],
+    ["1927/4/16",1927,"西武新宿線（旧西武鉄道 東村山〜高田馬場）","民間会社","西武鉄道（旧）","1952/3/25に高田馬場〜西武新宿間が開業"],
+    ["1927/7/6",1927,"東急大井町線（目黒蒲田電鉄 大井町〜大岡山）","民間会社","目黒蒲田電鉄","田園都市会社が事業用地を買収していた流れの中で敷設"],
+    ["1927/8/28",1927,"東急東横線（東京横浜電鉄 渋谷〜丸子多摩川）","民間会社","東京横浜電鉄","渋谷〜神奈川間が直通し「東横線」と呼ばれるように"],
+    ["1927/12/30",1927,"東京メトロ銀座線（東京地下鉄道 浅草〜上野）","民間会社","東京地下鉄道","日本初の地下鉄"],
+    ["1933/8/1",1933,"京王井の頭線（帝都電鉄 渋谷〜井の頭公園）","民間会社","帝都電鉄","1940年に小田急へ合併、1948年に京王帝都電鉄へ移管"],
+    ["1954/1/20",1954,"東京メトロ丸ノ内線（池袋〜御茶ノ水）","特殊法人（営団）","帝都高速度交通営団","戦後最初の地下鉄"],
+    ["1960/12/4",1960,"都営浅草線（浅草橋〜押上）","公営（東京都）","東京都交通局","人口と自動車交通量の増加を受けて都営地下鉄の運行を開始"],
+    ["1961/3/28",1961,"東京メトロ日比谷線（南千住〜仲御徒町）","特殊法人（営団）","帝都高速度交通営団","1962/5/31に東武伊勢崎線と相互直通運転を開始"],
+    ["1964/9/17",1964,"東京モノレール（浜松町〜旧羽田）","民間会社","東京モノレール","東京オリンピックに向けた輸送機関として整備"],
+    ["1964/10/1",1964,"東海道新幹線（東京〜新大阪）","国（官設鉄道・国鉄）","日本国有鉄道","国鉄が建設"],
+    ["1964/12/23",1964,"東京メトロ東西線（高田馬場〜九段下）","特殊法人（営団）","帝都高速度交通営団","1966年に中央線、1969年に中央線・総武線と相互直通運転を開始"],
+    ["1968/12/27",1968,"都営三田線（巣鴨〜高島平）","公営（東京都）","東京都交通局","—"],
+    ["1969/12/20",1969,"東京メトロ千代田線（北千住〜大手町）","特殊法人（営団）","帝都高速度交通営団","1971年に常磐線、1978年に小田急線と相互直通運転を開始"],
+    ["1974/10/1",1974,"都電荒川線（27・32系統を統合）","公営（東京都）","東京都交通局（名称を付けた主体）","残った27系統と32系統を統合して命名した日"],
+    ["1974/10/30",1974,"東京メトロ有楽町線（池袋〜銀座一丁目）","特殊法人（営団）","帝都高速度交通営団","—"],
+    ["1978/8/1",1978,"東京メトロ半蔵門線（渋谷〜青山一丁目）","特殊法人（営団）","帝都高速度交通営団","開業と同時に東急新玉川線と直通運転を開始"],
+    ["1978/12/21",1978,"都営新宿線（岩本町〜東大島）","公営（東京都）","東京都交通局","—"],
+    ["1991/3/31",1991,"北総線（京成高砂〜新鎌ヶ谷）","その他","北総開発鉄道","都内区間の開業。最初の開業は1979年（千葉県内）"],
+    ["1991/11/29",1991,"東京メトロ南北線（駒込〜赤羽岩淵）","特殊法人（営団）","帝都高速度交通営団","1985年の運輸政策審議会答申で新設が適当とされた路線の都内部分"],
+    ["1991/12/10",1991,"都営大江戸線（練馬〜光が丘）","公営（東京都）","東京都交通局","2000/12/12に全線開業"],
+    ["1995/11/1",1995,"ゆりかもめ","第三セクター","東京臨海新交通","東京都長期計画の計画事業、1988年に会社設立"],
+    ["1996/3",1996,"りんかい線（新木場〜東京テレポート）","第三セクター","東京臨海高速鉄道","東京都の臨海部副都心開発に合わせて整備"],
+    ["1998/11/27",1998,"多摩都市モノレール（立川北〜上北台）","第三セクター","多摩都市モノレール","多摩地域の公共交通の充実のために構想"],
+    ["2001/3/28",2001,"埼玉高速鉄道線（赤羽岩淵〜浦和美園）","第三セクター","埼玉高速鉄道","1985年答申の高速鉄道東京7号線の埼玉県内部分"],
+    ["2005/8/24",2005,"つくばエクスプレス（秋葉原〜つくば）","第三セクター","首都圏新都市鉄道","1985年答申で常磐新線が喫緊の課題とされ、1989年の一体化法を経て建設"],
+    ["2008/3/30",2008,"日暮里・舎人ライナー（日暮里〜見沼代親水公園）","公営（東京都）","東京都交通局（開業時の運営主体）","区部北東部の交通不便地域の解消のため開業"],
+    ["2008/6/14",2008,"東京メトロ副都心線（和光市〜渋谷）","民間会社","東京メトロ","1999年に地下鉄13号線として池袋〜渋谷間の免許を取得"]
+  ];
+
+  const BADGE = {
+    "民間会社":"b-priv",
+    "特殊法人（営団）":"b-eidan",
+    "公営（東京都）":"b-toei",
+    "第三セクター":"b-3rd",
+    "国（官設鉄道・国鉄）":"b-state",
+    "その他":"b-unk"
+  };
+
+  const tbody = document.getElementById("railTbody");
+  const cards = document.getElementById("railCards");
+  const countEl = document.getElementById("railCount");
+  const searchEl = document.getElementById("railSearch");
+  const controls = document.getElementById("railControls");
+  let state = {cat:"*", era:"*", q:""};
+
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+  function renderRail(){
+    const list = RAIL.filter(r => {
+      if(state.cat !== "*" && r[3] !== state.cat) return false;
+      if(state.era !== "*"){
+        const parts = state.era.split("-");
+        if(r[1] < +parts[0] || r[1] > +parts[1]) return false;
+      }
+      if(state.q){
+        const hay = (r[0]+" "+r[2]+" "+r[3]+" "+r[4]+" "+r[5]).toLowerCase();
+        if(!hay.includes(state.q)) return false;
+      }
+      return true;
+    });
+    countEl.textContent = list.length + " / " + RAIL.length + " 路線";
+    if(!list.length){
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#565c66;padding:20px">該当する路線がありません</td></tr>';
+      cards.innerHTML = '<div class="rail-card" style="text-align:center;color:#565c66">該当する路線がありません</div>';
+      return;
+    }
+    tbody.innerHTML = list.map(r =>
+      '<tr>' +
+        '<td style="white-space:nowrap;font-variant-numeric:tabular-nums">' + esc(r[0]) + '</td>' +
+        '<td><strong>' + esc(r[2]) + '</strong></td>' +
+        '<td><span class="badge ' + (BADGE[r[3]]||"b-unk") + '">' + esc(r[3]) + '</span></td>' +
+        '<td>' + esc(r[4]) + '</td>' +
+        '<td>' + esc(r[5]) + '</td>' +
+      '</tr>'
+    ).join("");
+
+    cards.innerHTML = list.map(r =>
+      '<article class="rail-card">' +
+        '<div class="rail-top"><span class="rail-date">' + esc(r[0]) + '</span><span class="badge ' + (BADGE[r[3]]||"b-unk") + '">' + esc(r[3]) + '</span></div>' +
+        '<div class="rail-name">' + esc(r[2]) + '</div>' +
+        '<div class="rail-org">当時：' + esc(r[4]) + '</div>' +
+        (r[5] !== "—" ? '<p class="rail-note">' + esc(r[5]) + '</p>' : '') +
+      '</article>'
+    ).join("");
+  }
+
+  controls.addEventListener("click", function(e){
+    const btn = e.target.closest(".chip");
+    if(!btn) return;
+    const row = btn.closest(".chip-row");
+    row.querySelectorAll(".chip").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    state[row.dataset.filter] = btn.dataset.val;
+    renderRail();
+  });
+  searchEl.addEventListener("input", function(){
+    state.q = searchEl.value.trim().toLowerCase();
+    renderRail();
+  });
+  renderRail();
+
   document.querySelectorAll(".toc-mobile a").forEach(a => {
     a.addEventListener("click", function(){
       const d = a.closest("details");
