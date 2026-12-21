@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ロンドン地下鉄の黎明期と起業家列伝</title>
+<meta name="description" content="1863年蒸気機関車で始まった世界初の地下鉄・ロンドン地下鉄の誕生背景、開削工法から電気式Tubeへの革新、4人（組）の立役者、東京の地下鉄とのつながりを整理。">
+<style>
+:root{
+  --bg:#f6f4f2;
+  --surface:#ffffff;
+  --surface-alt:#f0ece8;
+  --ink:#1d1b1e;
+  --ink-soft:#5b565e;
+  --line:#e1dbd6;
+  --brand:#631d2d;
+  --brand-dark:#3d101b;
+  --accent:#234e70;
+  --accent-soft:#ebf2f8;
+  --teal:#235e4c;
+  --teal-soft:#eaf4f0;
+  --gold:#8c6322;
+  --gold-soft:#faf3e4;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",Georgia,serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",-apple-system,BlinkMacSystemFont,sans-serif;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.8;overflow-x:hidden}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--brand)}
+img,svg{max-width:100%;height:auto}
+
+.topbar{background:var(--brand-dark);color:#f2e8eb;border-bottom:1px solid rgba(255,255,255,.12);font-size:12.5px}
+.topbar-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.series-badge{letter-spacing:.12em;font-weight:600;color:#e6c48a;white-space:nowrap}
+.series-menu{position:relative}
+.series-menu summary{list-style:none;cursor:pointer;padding:4px 10px;border:1px solid rgba(255,255,255,.26);border-radius:999px;font-size:12px;color:#faf4f6;user-select:none;white-space:nowrap}
+.series-menu summary::-webkit-details-marker{display:none}
+.series-menu[open] summary{background:rgba(255,255,255,.14)}
+.series-drop{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 32px));background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;z-index:50}
+.series-drop a{display:flex;gap:8px;align-items:baseline;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.45}
+.series-drop a:hover{background:var(--surface-alt)}
+.series-drop a.cur{background:var(--brand);color:#fff;font-weight:600}
+.series-drop .num{font-variant-numeric:tabular-nums;font-weight:700;opacity:.75;flex:0 0 auto}
+
+.hero{background:linear-gradient(150deg,var(--brand-dark) 0%,var(--brand) 60%,#3b263d 100%);color:#faf5f6;padding:34px 16px 32px;border-bottom:3px solid #d9b677}
+.hero-in{max-width:1100px;margin:0 auto}
+.hero-kicker{font-size:12px;letter-spacing:.14em;color:#e6c48a;margin-bottom:8px;font-weight:600}
+.hero h1{font-family:var(--serif);font-size:clamp(24px,4.5vw,38px);line-height:1.32;font-weight:600;margin:0 0 12px}
+.hero-lead{margin:0 0 22px;max-width:780px;font-size:14.5px;line-height:1.75;color:#e9dde1}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:860px}
+.kpi-box{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:10px;padding:11px 13px}
+.kpi-box .k-label{font-size:11.5px;color:#e4d3d8;line-height:1.35}
+.kpi-box .k-val{font-family:var(--serif);font-size:clamp(18px,3vw,23px);font-weight:700;color:#fff;line-height:1.25;margin-top:3px}
+.kpi-box .k-note{font-size:11.5px;color:#e6c48a;margin-top:2px;line-height:1.35}
+
+.shell{max-width:1100px;margin:0 auto;padding:20px 16px 56px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.toc-aside{position:sticky;top:16px}
+.toc-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.toc-title{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--brand);margin:0 0 8px}
+.toc-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px;line-height:1.45}
+.toc-list a{display:flex;gap:8px;padding:4px 6px;border-radius:6px;text-decoration:none;color:var(--ink-soft)}
+.toc-list a:hover{background:var(--surface-alt);color:var(--brand);font-weight:600}
+.toc-list .tn{font-variant-numeric:tabular-nums;color:var(--brand);font-weight:700;flex:0 0 auto}
+
+.toc-mobile{display:none;margin-bottom:16px}
+.toc-mobile details{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.toc-mobile summary{padding:11px 14px;font-size:13.5px;font-weight:700;color:var(--brand);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile summary::after{content:"＋";font-size:15px;color:var(--brand)}
+.toc-mobile details[open] summary::after{content:"－"}
+.toc-mobile .toc-list{padding:0 10px 12px}
+
+.main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.sec{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 24px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 16px}
+.sec-num{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--brand);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.sec-head h2{font-family:var(--serif);font-size:clamp(19px,2.8vw,24px);font-weight:600;margin:0;line-height:1.35}
+.sec h3{font-family:var(--serif);font-size:17.5px;font-weight:600;margin:22px 0 8px;color:var(--brand)}
+.sec p{margin:0 0 12px}
+.sec p:last-child{margin-bottom:0}
+.caption{font-size:12.5px;color:var(--ink-soft);margin:0 0 12px;line-height:1.6}
+
+.callout{background:#faf1f3;border-left:4px solid var(--brand);border-radius:0 10px 10px 0;padding:15px 17px;margin:0 0 14px}
+.callout-lead{font-family:var(--serif);font-weight:700;font-size:16.5px;color:var(--brand);margin:0 0 6px}
+.callout p{margin:0;font-size:14.5px}
+
+/* Origin steps + Tunnel SVG */
+.mech-grid{display:grid;gap:10px;margin:10px 0 16px}
+.mech-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#faf8f6}
+.mech-n{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.mech-title{font-weight:700;font-size:14.5px;margin-bottom:3px}
+.mech-body{font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+
+.tunnel-fig{background:var(--surface-alt);border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0 6px}
+.tunnel-fig-title{font-size:13px;font-weight:700;color:var(--brand);margin:0 0 10px}
+.tunnel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tunnel-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.tunnel-card h4{font-family:var(--serif);font-size:15px;margin:0 0 6px;color:var(--ink)}
+.tunnel-card p{font-size:12.5px;color:var(--ink-soft);line-height:1.55;margin:6px 0 0}
+
+/* Timeline */
+.timeline{list-style:none;margin:8px 0 4px;padding:0 0 0 20px;border-left:2px solid #d5cbd0}
+.timeline li{position:relative;padding:0 0 12px 14px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
+.tl-year{font-size:12.5px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.tl-body{font-size:13.5px;line-height:1.6}
+
+/* People portrait cards */
+.people-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.person{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.person-head{padding:14px 16px;color:#fff;display:flex;gap:12px;align-items:center}
+.person.p1 .person-head{background:linear-gradient(135deg,#1d4363,#2e628c)}
+.person.p2 .person-head{background:linear-gradient(135deg,#631d2d,#8f2d42)}
+.person.p3 .person-head{background:linear-gradient(135deg,#1f5545,#2f7862)}
+.person.p4 .person-head{background:linear-gradient(135deg,#63471c,#8e672b)}
+.avatar{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:15px;flex:0 0 auto}
+.p-role{font-size:11px;letter-spacing:.12em;opacity:.9;font-weight:600}
+.person-head h3{font-family:var(--serif);font-size:16.5px;line-height:1.35;margin:2px 0;color:#fff}
+.p-sub{font-size:12px;opacity:.9;line-height:1.4}
+.person-body{padding:14px 16px;font-size:13.5px;line-height:1.7;color:var(--ink)}
+.person-body p{margin:0}
+.person-body ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* Tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin:12px 0 14px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.tbl th{background:var(--surface-alt);text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid #d5ceca;white-space:nowrap;color:var(--brand-dark)}
+table.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+table.tbl tbody tr:last-child td{border-bottom:none}
+table.tbl tbody tr:nth-child(even){background:#fbf9f8}
+
+.source-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin:10px 0 4px}
+.src-card{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.45}
+.src-card:hover{border-color:var(--brand);background:#faf8f6}
+.src-idx{width:22px;height:22px;border-radius:50%;background:var(--surface-alt);color:var(--ink-soft);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+.src-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.src-host{font-size:11.5px;color:var(--ink-soft)}
+.mark{display:inline-block;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:4px;margin-left:5px;vertical-align:1px}
+.markA{background:var(--teal-soft);color:var(--teal)}
+
+.pager{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.pager-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:12px}
+.pager-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ink-soft)}
+.pager-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pager-links a{display:block;padding:9px 10px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);font-size:12px;line-height:1.45;background:#faf8f6}
+.pager-links a:hover{border-color:var(--brand)}
+.pager-links a.cur{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.pager-links .pn{display:block;font-size:11px;font-weight:700;color:var(--brand);margin-bottom:2px}
+.pager-links a.cur .pn{color:#e6c48a}
+.foot-note{font-size:12px;color:var(--ink-soft);margin-top:12px;line-height:1.6}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-top:16px}
+  .toc-aside{display:none}
+  .toc-mobile{display:block}
+  .pager-links{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  body{font-size:15px}
+  .hero{padding:24px 16px}
+  .kpi-strip,.tunnel-grid,.people-grid{grid-template-columns:1fr}
+  .sec{padding:20px 15px}
+  .pager-links{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <span class="series-badge">SERIES 05 / 05 ・ 都市と交通</span>
+    <details class="series-menu">
+      <summary>全5テーマを切替</summary>
+      <div class="series-drop">
+        <a href="p1797897600001.html"><span class="num">01</span><span>日本の都市構造と駅前・繁華街の成り立ち</span></a>
+        <a href="p1797897600002.html"><span class="num">02</span><span>街道・川・鉄道網でみる東京と日本の交通インフラ</span></a>
+        <a href="p1797897600003.html"><span class="num">03</span><span>明治の官設鉄道と九分利付外国公債のファイナンス</span></a>
+        <a href="p1797897600004.html"><span class="num">04</span><span>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</span></a>
+        <a class="cur" href="p1797897600005.html"><span class="num">05</span><span>ロンドン地下鉄の黎明期と起業家列伝</span></a>
+      </div>
+    </details>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-kicker">LONDON UNDERGROUND PIONEERS ・ 2026-12-21 確認</div>
+    <h1>ロンドン地下鉄の黎明期と起業家列伝</h1>
+    <p class="hero-lead">世界初の地下鉄はなぜ1863年のロンドンで蒸気機関車として生まれたのか。開削工法から電気式「Tube」への技術革新、4人（組）の個性派立役者、そして1914年の早川徳次へつながる東京との共鳴を辿ります。</p>
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="k-label">世界初の地下鉄開業</div>
+        <div class="k-val">1863年1月10日</div>
+        <div class="k-note">パディントン〜ファリンドン 5.6km（7駅）</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">世界初の深い電気地下鉄</div>
+        <div class="k-val">1890年11月</div>
+        <div class="k-note">シールド工法＋電気モーター →「Tube」の由来</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">公的機関への一本化</div>
+        <div class="k-val">1933年</div>
+        <div class="k-note">ロンドン運輸局（現在のTfL）へ統合</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc-aside" aria-label="目次">
+    <nav class="toc-box">
+      <div class="toc-title">CONTENTS</div>
+      <ol class="toc-list">
+        <li><a href="#conclusion"><span class="tn">01</span><span>結論：蒸気から公的一本化へ</span></a></li>
+        <li><a href="#origin"><span class="tn">02</span><span>世界初の地下鉄誕生と2つの工法</span></a></li>
+        <li><a href="#timeline"><span class="tn">03</span><span>年表（1846〜1933年）</span></a></li>
+        <li><a href="#people"><span class="tn">04</span><span>4人（組）の起業家・立役者列伝</span></a></li>
+        <li><a href="#tokyo"><span class="tn">05</span><span>東京の地下鉄とのつながり</span></a></li>
+        <li><a href="#sources"><span class="tn">06</span><span>出典一覧</span></a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="toc-mobile">
+      <details>
+        <summary>目次を開く（全6セクション）</summary>
+        <ol class="toc-list">
+          <li><a href="#conclusion"><span class="tn">01</span><span>結論：蒸気から公的一本化へ</span></a></li>
+          <li><a href="#origin"><span class="tn">02</span><span>世界初の地下鉄誕生と2つの工法</span></a></li>
+          <li><a href="#timeline"><span class="tn">03</span><span>年表（1846〜1933年）</span></a></li>
+          <li><a href="#people"><span class="tn">04</span><span>4人（組）の起業家・立役者列伝</span></a></li>
+          <li><a href="#tokyo"><span class="tn">05</span><span>東京の地下鉄とのつながり</span></a></li>
+          <li><a href="#sources"><span class="tn">06</span><span>出典一覧</span></a></li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- 01 Conclusion -->
+    <section class="sec" id="conclusion">
+      <div class="sec-head"><span class="sec-num">01</span><h2>結論：1863年、蒸気機関車で始まった世界初の地下鉄</h2></div>
+      <div class="callout">
+        <div class="callout-lead">中心部への鉄道禁止が馬車大渋滞を生み、民間乱立を経て公的一本化へ</div>
+        <p>ロンドン地下鉄は、中心部への鉄道乗り入れ禁止が生んだ深刻な馬車渋滞を背景に、1863年1月10日に蒸気機関車と開削工法で開業しました。ロンドンでも当初は民間会社が乱立して激しく対立し、1884年の政府介入、1901年からのヤーキスによる買収・電化を経て、1933年にロンドン運輸局（現在のTfL）へ一本化されています。</p>
+      </div>
+    </section>
+
+    <!-- 02 Origin & Tunnel diagram -->
+    <section class="sec" id="origin">
+      <div class="sec-head"><span class="sec-num">02</span><h2>世界初の地下鉄誕生の背景と2つの工法</h2></div>
+      <div class="mech-grid">
+        <div class="mech-item"><div class="mech-n">1</div><div><div class="mech-title">なぜ地下に潜ったのか（1840〜1850年代）</div><div class="mech-body">1846年、王立委員会がロンドン中心部（シティとウェストエンド）への新たな鉄道乗り入れを禁止。各社のターミナル駅（パディントン、ユーストン、キングス・クロスなど）が外縁に分散し、中心部へ向かう乗合馬車が大渋滞を起こしてパディントン〜バンク間（約5マイル）に1時間半かかる状態に陥りました。</div></div></div>
+        <div class="mech-item"><div class="mech-n">2</div><div><div class="mech-title">世界初の開業は「蒸気機関車＋開削工法」（1863年1月10日）</div><div class="mech-body">パディントン〜ファリンドン間の5.6km（7駅）で開業。既存道路を幅約10m・深さ約6m掘ってレンガ天井を掛け、土を戻す開削工法（Cut and Cover）で建設。蒸気を水で冷やすタンクや換気用吹き抜けを備えたものの煙と煤煙が充満しましたが、商業的には大成功を収めました。</div></div></div>
+        <div class="mech-item"><div class="mech-n">3</div><div><div class="mech-title">世界初の電気地下鉄と「Tube」の誕生（1890年11月）</div><div class="mech-body">浅い開削工法では中心部の建物の下を抜けられないため、ジェームズ・グレートヘッドの円筒形シールド掘削機と電気モーターを組み合わせ、深い電気地下鉄（シティ＆サウス・ロンドン鉄道）が開業。丸い鋳鉄製の筒を地下深くに掘ったことから愛称「Tube」が生まれました。</div></div></div>
+      </div>
+
+      <div class="tunnel-fig">
+        <div class="tunnel-fig-title">構造比較：浅い開削工法（1863年） vs 深い円筒シールド工法（1890年）</div>
+        <div class="tunnel-grid">
+          <div class="tunnel-card">
+            <h4>開削工法（Cut &amp; Cover・1863年）</h4>
+            <svg viewBox="0 0 260 120" role="img" aria-label="道路の下を深さ約6m掘ってレンガ天井を掛ける開削工法の断面図">
+              <rect x="0" y="0" width="260" height="32" fill="#e9eff5"/>
+              <rect x="0" y="32" width="260" height="88" fill="#dfd5c8"/>
+              <line x1="0" y1="32" x2="260" y2="32" stroke="#6d645a" stroke-width="2"/>
+              <text x="130" y="21" text-anchor="middle" font-size="11" fill="#234e70" font-weight="700">既存の道路（地上）</text>
+              <path d="M52,96 L52,58 Q130,36 208,58 L208,96 Z" fill="#fff" stroke="#631d2d" stroke-width="3"/>
+              <text x="130" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#631d2d">蒸気機関車</text>
+              <text x="130" y="90" text-anchor="middle" font-size="10" fill="#5b565e">幅約10m・深さ約6m</text>
+            </svg>
+            <p>道路を上から掘り返し、レンガ天井を掛けて埋め戻す方式。建物の真下は通れない。</p>
+          </div>
+          <div class="tunnel-card">
+            <h4>シールド工法（Tube・1890年）</h4>
+            <svg viewBox="0 0 260 120" role="img" aria-label="建物の地下深くを円筒形シールドでくり抜くTubeの断面図">
+              <rect x="0" y="0" width="260" height="32" fill="#e9eff5"/>
+              <rect x="0" y="32" width="260" height="88" fill="#d4cdc5"/>
+              <rect x="26" y="6" width="54" height="26" fill="#b9b0a6" stroke="#6d645a"/>
+              <rect x="98" y="4" width="64" height="28" fill="#b9b0a6" stroke="#6d645a"/>
+              <rect x="180" y="8" width="52" height="24" fill="#b9b0a6" stroke="#6d645a"/>
+              <line x1="0" y1="32" x2="260" y2="32" stroke="#6d645a" stroke-width="2"/>
+              <text x="130" y="22" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">中心部の建物群</text>
+              <circle cx="92" cy="84" r="24" fill="#fff" stroke="#234e70" stroke-width="3.5"/>
+              <circle cx="168" cy="84" r="24" fill="#fff" stroke="#234e70" stroke-width="3.5"/>
+              <text x="92" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#234e70">電気</text>
+              <text x="168" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#234e70">鋳鉄筒</text>
+            </svg>
+            <p>地下深い粘土層を円筒シールドでくり抜き、建物の下を自由に通過。現代のTBMの原型。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Timeline -->
+    <section class="sec" id="timeline">
+      <div class="sec-head"><span class="sec-num">03</span><h2>年表：1846年〜1933年</h2></div>
+      <ol class="timeline">
+        <li><div class="tl-year">1846年</div><div class="tl-body">王立委員会がロンドン中心部への新たな鉄道乗り入れを禁止。</div></li>
+        <li><div class="tl-year">1854年8月</div><div class="tl-body">民間会社メトロポリタン鉄道が設立（資本金100万ポンドを集めるのに5年）。</div></li>
+        <li><div class="tl-year">1863年1月10日</div><div class="tl-body">パディントン〜ファリンドン間 5.6km（7駅）で世界初の地下鉄が開業（蒸気機関車）。</div></li>
+        <li><div class="tl-year">1870年</div><div class="tl-body">グレートヘッド・シールドがテムズ川下のタワー・サブウェイで初実用。</div></li>
+        <li><div class="tl-year">1870〜1880年代</div><div class="tl-body">ワトキン（メトロポリタン鉄道）とフォーブス（ディストリクト鉄道）の泥沼の訴訟合戦。</div></li>
+        <li><div class="tl-year">1884年</div><div class="tl-body">政府の介入によって環状線が完成。</div></li>
+        <li><div class="tl-year">1890年11月</div><div class="tl-body">世界初の深い電気地下鉄（シティ＆サウス・ロンドン鉄道）が開業、「Tube」の由来に。</div></li>
+        <li><div class="tl-year">1901年・1902年</div><div class="tl-body">ヤーキスがディストリクト線を買収・電化（1901年）。持株会社UERLを設立（1902年）。</div></li>
+        <li><div class="tl-year">1905年12月</div><div class="tl-body">ヤーキスが開業直前に急死。</div></li>
+        <li><div class="tl-year">1933年</div><div class="tl-body">ロンドン運輸局（London Transport、現在のTfL）へ一本化。</div></li>
+      </ol>
+    </section>
+
+    <!-- 04 Four Pioneers -->
+    <section class="sec" id="people">
+      <div class="sec-head"><span class="sec-num">04</span><h2>4人（組）の主要起業家・立役者列伝</h2></div>
+      <div class="people-grid">
+        <article class="person p1">
+          <div class="person-head">
+            <div class="avatar">CP</div>
+            <div>
+              <div class="p-role">仕掛け人</div>
+              <h3>チャールズ・ピアソン</h3>
+              <div class="p-sub">社会改革家の法務官、メトロポリタン鉄道の生みの親</div>
+            </div>
+          </div>
+          <div class="person-body">
+            <p>シティ・オブ・ロンドンの法務官。単なる渋滞解消ではなく、「中心部のスラムを壊して住民を郊外の新住宅へ移し、安い鉄道で通勤させる」という社会改革を構想しました。当初は議会に却下されるも別グループと合流して1854年に会社を設立。「トンネルが崩れる」「煙で乗客が窒息する」という猛反対を押し切り、5年かけて資本金100万ポンドを集めて実現させました。</p>
+          </div>
+        </article>
+
+        <article class="person p2">
+          <div class="person-head">
+            <div class="avatar">W/F</div>
+            <div>
+              <div class="p-role">対立する経営者</div>
+              <h3>ワトキン vs フォーブス</h3>
+              <div class="p-sub">五島 vs 早川のロンドン版（エドワード・ワトキン／ジェームズ・スターツ・フォーブス）</div>
+            </div>
+          </div>
+          <div class="person-body">
+            <p>開業後のメトロポリタン鉄道を率いた大風呂敷な鉄道王ワトキンと、ライバルのディストリクト鉄道を率いた企業再建屋フォーブス。ワトキンは「地下鉄を郊外へ延ばし、ゆくゆくは英仏海峡トンネルでフランスまで直通させる」野望を抱き、都心重視のフォーブスと個人的な憎悪を絡めて1870〜1880年代に泥沼の訴訟合戦を展開。2人が意地を張って環状線をつながないため、1884年に政府が介入して完成させました。</p>
+          </div>
+        </article>
+
+        <article class="person p3">
+          <div class="person-head">
+            <div class="avatar">JG</div>
+            <div>
+              <div class="p-role">技術革新</div>
+              <h3>ジェームズ・ヘンリー・グレートヘッド</h3>
+              <div class="p-sub">「Tube」を可能にしたシールド工法の実用化</div>
+            </div>
+          </div>
+          <div class="person-body">
+            <p>浅い開削工法の限界を破った南アフリカ出身の技術者。師匠ウィリアム・バーロウが「リンゴの芯抜きのように円筒で粘土層をくり抜く」発想を生み、弟子のグレートヘッドが実用掘削機「グレートヘッド・シールド」を完成させました（1870年タワー・サブウェイで初実用、1890年に世界初の電気地下鉄を建設）。現代の巨大トンネル掘削機（TBM）の基本原理も彼の発明がベースです。</p>
+          </div>
+        </article>
+
+        <article class="person p4">
+          <div class="person-head">
+            <div class="avatar">CY</div>
+            <div>
+              <div class="p-role">破壊的投資家</div>
+              <h3>チャールズ・タイソン・ヤーキス</h3>
+              <div class="p-sub">悪名高きアメリカ人金融王、UERLを設立</div>
+            </div>
+          </div>
+          <div class="person-body">
+            <ul>
+              <li>フィラデルフィアで債券ブローカーとして成功するも横領で投獄。出所後にシカゴで路面電車と高架環状線「ループ」を支配し、強引な手法で追われつつも自己資金をほぼ張らずに現金1,500万ドルを得てNYへ移った。</li>
+              <li>1901年に米国投資家から資金を集めてディストリクト線を買収・電化し、当時欧州最大のロッツ・ロード発電所を建設。1902年に持株会社UERLを作り、現在のベーカールー線・ピカデリー線・ノーザン線（通称「ヤーキス・チューブ」）を一気に建設。</li>
+              <li>「1枚の切符でどの路線にも乗り換えられる統合交通」の先見性を示した一方、強引な買収劇はロンドン金融界から「前代未聞の悪党」と嫌われた。</li>
+              <li>開業直前の1905年12月に急死し大借金に終わって資産は競売・株主も大損したが、残した持株会社がバスや路面電車まで束ね、1933年のロンドン運輸局（現・TfL）の母体となった。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 Connection to Tokyo -->
+    <section class="sec" id="tokyo">
+      <div class="sec-head"><span class="sec-num">05</span><h2>東京の地下鉄とのつながり</h2></div>
+      <p>東京地下鉄道を創業した<strong>早川徳次</strong>は、1914年にロンドンで網の目のように発達した世界最古の地下鉄を見て衝撃を受け、東京にも地下鉄が不可欠だと確信しました。民間同士の激しい対立を経て公的機関へ一本化された歴史も、東京（<a href="p1797897600004.html">テーマ04：地下鉄買収戦と営団統合</a>）と鮮やかに重なります。</p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>局面</th><th>ロンドン</th><th>東京（テーマ04参照）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>民間の開業</strong></td><td>1863年1月10日（メトロポリタン鉄道）</td><td>1927年12月30日（東京地下鉄道・浅草〜上野）</td></tr>
+            <tr><td><strong>民間同士の激突</strong></td><td>ワトキン vs フォーブス（1870〜1880年代、1884年政府介入）</td><td>早川徳次 vs 五島慶太（1939〜1940年、鉄道省調停）</td></tr>
+            <tr><td><strong>公的機関への一本化</strong></td><td>1933年 ロンドン運輸局（現在のTfL）</td><td>1941年 帝都高速度交通営団（2004年東京メトロ民営化）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 06 Sources -->
+    <section class="sec" id="sources">
+      <div class="sec-head"><span class="sec-num">06</span><h2>出典一覧（2026-12-21 JST 確認）</h2></div>
+      <p class="caption">すべて博物館・アーカイブの公式資料（確からしさA）。</p>
+      <div class="source-list">
+        <a class="src-card" href="https://www.ltmuseum.co.uk/collections/stories/transport/public-transport-victorian-london-underground" target="_blank" rel="noopener noreferrer"><span class="src-idx">1</span><span class="src-body"><span>Public transport in Victorian London – underground（London Transport Museum）<span class="mark markA">A</span></span><span class="src-host">ltmuseum.co.uk</span></span></a>
+        <a class="src-card" href="https://www.ltmuseum.co.uk/collections/stories/transport/metropolitan-line" target="_blank" rel="noopener noreferrer"><span class="src-idx">2</span><span class="src-body"><span>The Metropolitan line（London Transport Museum）<span class="mark markA">A</span></span><span class="src-host">ltmuseum.co.uk</span></span></a>
+        <a class="src-card" href="https://www.ltmuseum.co.uk/collections/stories/engineering/james-greathead-and-tunnels-under-london" target="_blank" rel="noopener noreferrer"><span class="src-idx">3</span><span class="src-body"><span>James Greathead and tunnels under London（London Transport Museum）<span class="mark markA">A</span></span><span class="src-host">ltmuseum.co.uk</span></span></a>
+        <a class="src-card" href="https://www.ltmuseum.co.uk/collections/stories/people/charles-tyson-yerkes" target="_blank" rel="noopener noreferrer"><span class="src-idx">4</span><span class="src-body"><span>Charles Tyson Yerkes（London Transport Museum）<span class="mark markA">A</span></span><span class="src-host">ltmuseum.co.uk</span></span></a>
+        <a class="src-card" href="https://metroarchive.jp/content/chronicle/01/" target="_blank" rel="noopener noreferrer"><span class="src-idx">5</span><span class="src-body"><span>「地下鉄の父」早川徳次の功績（メトロアーカイブアルバム）<span class="mark markA">A</span></span><span class="src-host">metroarchive.jp</span></span></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="pager">
+  <div class="pager-box">
+    <div class="pager-label">SERIES NAVIGATION — 全5テーマ</div>
+    <nav class="pager-links" aria-label="シリーズ一覧">
+      <a href="p1797897600001.html"><span class="pn">01</span>日本の都市構造と駅前・繁華街の成り立ち</a>
+      <a href="p1797897600002.html"><span class="pn">02</span>街道・川・鉄道網でみる東京と日本の交通インフラ</a>
+      <a href="p1797897600003.html"><span class="pn">03</span>明治の官設鉄道と九分利付外国公債のファイナンス</a>
+      <a href="p1797897600004.html"><span class="pn">04</span>東京の地下鉄買収戦・大東急の興亡・箱根登山鉄道の現在</a>
+      <a class="cur" href="p1797897600005.html"><span class="pn">05</span>ロンドン地下鉄の黎明期と起業家列伝</a>
+    </nav>
+  </div>
+  <p class="foot-note">2026年12月21日 JST 確認済みの資料をもとに再構成。年号は西暦、金額はポンド・ドル表記です。</p>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll(".toc-mobile a").forEach(a => {
+    a.addEventListener("click", function(){
+      const d = a.closest("details");
+      if(d) d.open = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
